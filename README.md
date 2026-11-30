@@ -153,6 +153,14 @@ cargo run -p fdr-cli -- stats
 cargo run -p fdr-cli -- mcp --http 127.0.0.1:8080
 ```
 
+## Contributing
+
+Food data is CSV-sourced: edit `packages/landing/src/data/csv/*.csv` and run
+`node packages/landing/scripts/csv-to-json.mjs` — never hand-edit the
+generated JSON. `pnpm typecheck`, `pnpm lint`, and `pnpm test` must pass
+before a change is done. See [`AGENTS.md`](AGENTS.md) and
+[`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
