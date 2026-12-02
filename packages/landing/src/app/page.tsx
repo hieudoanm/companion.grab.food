@@ -115,7 +115,7 @@ const HomePage: NextPage = () => {
         <Hero
           title={
             <>
-              Can&apos;t decide
+              Can&apos;t decide{' '}
               <span className="text-primary">what to eat?</span>
             </>
           }
