@@ -1,5 +1,10 @@
 import { defineConfig, devices } from '@playwright/test';
 
+// The e2e suite runs against the exported site served at the root, so the
+// build must not use the production /fdr base path. The webServer command
+// below builds `out/` and inherits this env.
+process.env.BASE_PATH = '';
+
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
@@ -17,10 +22,12 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
   ],
-  // `pnpm test:e2e` builds first, so `out/` is fresh; `pnpm start` serves it.
+  // The webServer builds `out/` first (with BASE_PATH='' set above, so the
+  // static export has no /fdr prefix and `serve` can host it at the root).
   webServer: {
-    command: 'pnpm start',
+    command: 'pnpm build && pnpm start',
     url: 'http://localhost:3000',
     reuseExistingServer: !process.env.CI,
+    timeout: 180_000,
   },
 });

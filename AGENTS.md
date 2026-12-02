@@ -118,8 +118,9 @@ cargo fmt --all -- --check
   `src/components/organisms/__tests__/<Name>.test.tsx` and import from
   `../<Name>`.
 - **Test names describe behaviour**, e.g. `renders the theme toggle`.
-- **Playwright** specs in `e2e/` target the exported site. They are not part of
-  CI; run them locally with `pnpm --filter @fdr/landing test:e2e`.
+- **Playwright** specs in `e2e/` target the exported site. They run in CI
+  (`landing-e2e` job) and locally with
+  `pnpm --filter @fdr/landing test:e2e`.
 - **Coverage is a gate.** A new branch or component needs a test that exercises
   it.
 
@@ -138,7 +139,10 @@ manual dispatch:
 6. `pnpm build` with `BASE_PATH=/fdr`.
 7. `touch packages/landing/out/.nojekyll`, upload `packages/landing/out` as the Pages
    artifact.
-8. On `master`: a **release** job downloads the CLI artifacts, deletes the
+8. A **landing-e2e** job installs Chromium and runs `pnpm test:e2e`; the
+   Playwright webServer rebuilds `out/` with `BASE_PATH=''` (no `/fdr` prefix)
+   and serves it at the root.
+9. On `master`: a **release** job downloads the CLI artifacts, deletes the
    existing `latest` release/tag, and publishes a new GitHub Release; the
    Pages artifact is deployed with `actions/deploy-pages`.
 
@@ -161,7 +165,7 @@ manual dispatch:
 - **Trailing slashes are on.** `trailingSlash: true` means routes resolve as
   `/foods/wheel/`, not `/foods/wheel`.
 - **Playwright specs cover the real routes** (`/`, `/foods/*`, `/drinks/*`,
-  `/schedule/`). They are not part of CI; run them locally with
+  `/schedule/`). They run in CI and locally with
   `pnpm --filter @fdr/landing test:e2e`.
 
 ## Definition of done

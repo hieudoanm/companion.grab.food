@@ -150,6 +150,31 @@ jobs:
           path: packages/landing/out/
           retention-days: 1
 
+  landing-e2e:
+    name: Landing - E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6.1.1
+      - name: Install Node.js
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: 'pnpm'
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Install Playwright Browsers
+        working-directory: packages/landing
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Browser tests
+        # playwright.config.ts builds out/ without the /fdr base path and
+        # serves it via `pnpm start` before running the specs.
+        working-directory: packages/landing
+        run: pnpm test:e2e
+
   landing-deploy:
     name: Landing - Deploy
     needs: landing-build

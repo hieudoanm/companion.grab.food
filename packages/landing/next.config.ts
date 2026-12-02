@@ -1,7 +1,10 @@
 import type { NextConfig } from 'next';
 
 const NODE_ENV = process.env.NODE_ENV ?? 'development';
-const BASE_PATH = NODE_ENV === 'production' ? '/fdr' : '';
+// `BASE_PATH` env wins when set (CI passes /fdr; e2e passes '' for a root
+// build that `serve out` can host at localhost:3000).
+const BASE_PATH =
+  process.env.BASE_PATH ?? (NODE_ENV === 'production' ? '/fdr' : '');
 
 const nextConfig: NextConfig = {
   turbopack: {
