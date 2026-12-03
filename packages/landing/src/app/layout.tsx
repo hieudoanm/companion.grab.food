@@ -69,7 +69,7 @@ export const viewport: Viewport = {
 const inter = Inter({ subsets: ['latin'] });
 
 const GITHUB_URL = 'https://github.com/hieudoanm/fdr';
-const LOGO = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/icons/icon.svg`;
+const LOGO = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/logo.svg`;
 
 const TOOL_ITEMS = (base: string) => [
   { href: `${base}/wheel/`, label: 'Wheel' },
