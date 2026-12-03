@@ -8,7 +8,7 @@ const GlobalErrorPage = ({
   error: Error & { digest?: string };
   reset: () => void;
 }) => (
-  <html lang="en" data-theme="fdr">
+  <html lang="en" data-theme="fdr-dark">
     <body className="bg-base-100 text-base-content">
       <ErrorTemplate
         code="500"

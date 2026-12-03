@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import Footer from '../Footer';
 
 const PROPS = {
-  name: 'fdr',
+  name: 'fdr-light',
   tagline: 'Food & Drink · Static site · MIT licensed',
   githubUrl: 'https://github.com/hieudoanm/fdr',
 };

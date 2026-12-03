@@ -23,7 +23,7 @@ describe('RootLayout', () => {
         <div />
       </RootLayout>
     );
-    expect(document.documentElement).toHaveAttribute('data-theme', 'fdr');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'fdr-light');
   });
 });
 

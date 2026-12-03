@@ -4,7 +4,7 @@ import type { FC } from 'react';
 import { PiMoon, PiSun } from 'react-icons/pi';
 
 export const THEME_STORAGE_KEY = 'fdr-theme';
-export const LIGHT_THEME = 'fdr';
+export const LIGHT_THEME = 'fdr-light';
 export const DARK_THEME = 'fdr-dark';
 
 const toggleTheme = () => {
