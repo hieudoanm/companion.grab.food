@@ -60,7 +60,7 @@ cargo fmt --all -- --check
   components are `FC`, pages are `NextPage`; `@/*` → `src/*`.
 - CSV is the source of truth: edit `src/data/csv/*.csv`, regenerate
   `src/data/json/` with `scripts/csv-to-json.mjs`; never hand-edit JSON.
-- Single `fdr` light theme via `data-theme="fdr"`; Tailwind utilities only.
+- DaisyUI themes `fdr-light`/`fdr-dark` (dark default) via `data-theme`; Tailwind utilities only.
 - The site is live at <https://hieudoanm.github.io/fdr> — `BASE_PATH=/fdr`
   is required in production builds.
 - Full details: stack table, workspace layout, data shapes, testing rules,

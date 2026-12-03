@@ -40,8 +40,8 @@ Router static export (`output: 'export'`) → `out/`, deployed to GitHub Pages a
   in `<feature>/testing/`, not in `__tests__/`.
 - Pages are thin: they compose templates (`HomeTemplate`) and feature
   components. Path alias `@/*` → `./src/*`.
-- DaisyUI has a single `fdr` light theme in `src/styles/globals.css`, applied
-  via `data-theme="fdr"` on `<html>`.
+- DaisyUI themes `fdr-light` / `fdr-dark` (dark default) in
+  `src/styles/globals.css`, applied via `data-theme` on `<html>`.
 - **Data:** CSV is canonical — edit `src/data/csv/*.csv`, regenerate JSON with
   `node scripts/csv-to-json.mjs` (`pnpm foods:convert`); never hand-edit
   `src/data/json/`. Shapes: `Food`/`Cuisine`/`ScheduleEntry` per
