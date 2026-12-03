@@ -134,10 +134,10 @@ const Downloads: FC = () => (
           <h1 className="m-0 text-4xl leading-tight tracking-normal text-balance">
             Download fdr
           </h1>
-          <p className="mt-3 text-lg text-gray-500">
+          <p className="text-base-content/60 mt-3 text-lg">
             The fdr command-line tool as prebuilt binaries.
           </p>
-          <p className="mt-3 text-lg text-gray-500">
+          <p className="text-base-content/60 mt-3 text-lg">
             Assets are in the{' '}
             <a href={RELEASE_PAGE} className="text-primary">
               latest release
