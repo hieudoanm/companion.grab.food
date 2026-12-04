@@ -4,7 +4,7 @@ FDR — "Can't decide what to eat?" A food randomizer that spins a reel of
 dishes across world cuisines. Static Next.js app plus Rust CLI/MCP crates.
 The [README](./README.md) explains what the app is; this file explains how to
 change it. Product requirements live in [`docs/`](./docs/README.md); detailed
-engineering notes in `docs/architecture.md` and `docs/operations.md`.
+engineering notes in `docs/04-architecture.md` and `docs/12-operations.md`.
 Package-level guidance lives in `packages/landing/AGENTS.md` and each crate's
 `AGENTS.md` under `crates/`.
 
@@ -27,7 +27,7 @@ Package-level guidance lives in `packages/landing/AGENTS.md` and each crate's
 | `packages/landing/src/data` | CSV sources (`csv/`) → generated JSON (`json/`) + types                       |
 | `crates/fdr-cli`            | Rust CLI (`fdr` binary) over the static JSON; also `fdr mcp`                  |
 | `crates/fdr-mcp`            | Standalone `fdr-mcp` binary (thin wrapper over `fdr-cli`)                     |
-| `docs/`                     | Product requirements + `architecture.md` / `operations.md`                    |
+| `docs/`                     | Product requirements + `04-architecture.md` / `12-operations.md`              |
 
 ## Commands
 
@@ -64,7 +64,7 @@ cargo fmt --all -- --check
 - The site is live at <https://hieudoanm.github.io/fdr> — `BASE_PATH=/fdr`
   is required in production builds.
 - Full details: stack table, workspace layout, data shapes, testing rules,
-  CI pipeline and gotchas → `docs/architecture.md`, `docs/operations.md`.
+  CI pipeline and gotchas → `docs/04-architecture.md`, `docs/12-operations.md`.
 
 ## Validation
 
