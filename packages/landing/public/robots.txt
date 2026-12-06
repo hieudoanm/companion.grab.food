@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hieudoanm.github.io/fdr/sitemap.xml
+Sitemap: https://hieudoanm.github.io/companion.grab.food/sitemap.xml

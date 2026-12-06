@@ -1,5 +1,5 @@
 //! Interactive terminal UI for browsing and picking food, drinks, snacks,
-//! and meal schedules. Run with `fdr tui`.
+//! and meal schedules. Run with `grab-food tui`.
 
 use crate::data::{self, Food, ScheduleEntry};
 use crossterm::event::{self, Event, KeyCode, KeyEventKind, KeyModifiers};

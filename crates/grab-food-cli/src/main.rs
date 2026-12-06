@@ -1,11 +1,11 @@
-//! FDR CLI — query food, drink, snack, and schedule data.
+//! Grab Food Companion CLI — query food, drink, snack, and schedule data.
 
 use clap::{Parser, Subcommand, ValueEnum};
-use fdr_cli::data::{self, Filters, countries, drinks, foods, schedule, schedules, snacks};
+use grab_food_cli::data::{self, Filters, countries, drinks, foods, schedule, schedules, snacks};
 
 #[derive(Parser)]
 #[command(
-    name = "fdr",
+    name = "grab-food",
     version = concat!(
         env!("CARGO_PKG_VERSION"),
         " (build ",
@@ -74,7 +74,7 @@ enum Commands {
     Schedules,
     /// Show a meal schedule (scheldon, vietnam, united-kingdom)
     Schedule {
-        /// Schedule name (see `fdr schedules`)
+        /// Schedule name (see `grab-food schedules`)
         name: String,
         /// Filter by week number
         #[arg(long)]
@@ -213,14 +213,14 @@ fn main() {
         }
         Commands::Stats => run_stats(),
         Commands::Mcp { http, token } => match http {
-            Some(addr) => fdr_cli::mcp::run_http(
+            Some(addr) => grab_food_cli::mcp::run_http(
                 &addr,
                 token.or_else(|| std::env::var("MCP_AUTH_TOKEN").ok()),
             )
             .map_err(|e| e.to_string()),
-            None => fdr_cli::mcp::run().map_err(|e| e.to_string()),
+            None => grab_food_cli::mcp::run().map_err(|e| e.to_string()),
         },
-        Commands::Tui => fdr_cli::tui::run(),
+        Commands::Tui => grab_food_cli::tui::run(),
     };
     if let Err(error) = result {
         eprintln!("error: {error}");

@@ -1,3 +1,3 @@
 # 09 — Testing Strategy
 
-Test layers, fixtures, and acceptance criteria for Food Drink FDR.
+Test layers, fixtures, and acceptance criteria for Food Drink Grab Food Companion.

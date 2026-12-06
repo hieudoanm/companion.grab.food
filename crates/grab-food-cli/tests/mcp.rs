@@ -1,7 +1,7 @@
 //! Integration tests for the JSON-RPC dispatch and tool implementations in
-//! `fdr_mcp::mcp`.
+//! `grab_food_mcp::mcp`.
 
-use fdr_cli::mcp::{handle_request, run_structured, tools_list};
+use grab_food_cli::mcp::{handle_request, run_structured, tools_list};
 use serde_json::{Value, json};
 
 const TOOL_NAMES: [&str; 11] = [
@@ -341,7 +341,10 @@ fn initialize_returns_server_info() {
     let response = handle_request(&request).expect("response");
     assert_eq!(response["jsonrpc"], json!("2.0"));
     assert_eq!(response["id"], json!(3));
-    assert_eq!(response["result"]["serverInfo"]["name"], json!("fdr-mcp"));
+    assert_eq!(
+        response["result"]["serverInfo"]["name"],
+        json!("grab-food-mcp")
+    );
     assert_eq!(response["result"]["protocolVersion"], json!("2025-11-25"));
     assert!(response["result"]["capabilities"]["tools"].is_object());
 }

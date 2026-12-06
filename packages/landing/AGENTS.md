@@ -1,8 +1,8 @@
 # AGENTS.md — packages/landing
 
-FDR — "Can't decide what to eat?" Food randomizer landing + app: Next.js 16 App
-Router static export (`output: 'export'`) → `out/`, deployed to GitHub Pages at
-`https://hieudoanm.github.io/fdr`.
+Grab Food Companion — "Can't decide what to eat?" Food randomizer landing + app:
+Next.js 16 App Router static export (`output: 'export'`) → `out/`, deployed to
+GitHub Pages at `https://hieudoanm.github.io/companion.grab.food`.
 
 ## Structure
 
@@ -40,7 +40,7 @@ Router static export (`output: 'export'`) → `out/`, deployed to GitHub Pages a
   in `<feature>/testing/`, not in `__tests__/`.
 - Pages are thin: they compose templates (`HomeTemplate`) and feature
   components. Path alias `@/*` → `./src/*`.
-- DaisyUI themes `fdr-light` / `fdr-dark` (dark default) in
+- DaisyUI themes `grab-food-light` / `grab-food-dark` (dark default) in
   `src/styles/globals.css`, applied via `data-theme` on `<html>`.
 - **Data:** CSV is canonical — edit `src/data/csv/*.csv`, regenerate JSON with
   `node scripts/csv-to-json.mjs` (`pnpm foods:convert`); never hand-edit
@@ -53,7 +53,8 @@ Router static export (`output: 'export'`) → `out/`, deployed to GitHub Pages a
 - **Styling:** Tailwind utilities only — no `@theme`/`@layer`/custom selectors;
   markdown HTML gets classes from `lib/docs.ts`; inline `style` only for dynamic
   values.
-- `BASE_PATH=/fdr` is required for production builds; `trailingSlash: true`.
+- `BASE_PATH=/companion.grab.food` is required for production builds;
+  `trailingSlash: true`.
 
 ## Validation
 

@@ -7,7 +7,7 @@ const PROPS = {
   primary: { label: 'Spin the wheel', href: '/foods/wheel/' },
   secondary: {
     label: 'Star on GitHub',
-    href: 'https://github.com/hieudoanm/fdr',
+    href: 'https://github.com/hieudoanm/companion.grab.food',
     external: true,
   },
 };
@@ -26,6 +26,9 @@ describe('CTA', () => {
     ).toHaveAttribute('href', '/foods/wheel');
     expect(
       screen.getByRole('link', { name: 'Star on GitHub' })
-    ).toHaveAttribute('href', 'https://github.com/hieudoanm/fdr');
+    ).toHaveAttribute(
+      'href',
+      'https://github.com/hieudoanm/companion.grab.food'
+    );
   });
 });

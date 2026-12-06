@@ -3,10 +3,10 @@ import type { MetadataRoute } from 'next';
 export const dynamic = 'force-static';
 
 // URLs are relative so they resolve against the manifest URL, which keeps
-// them correct under the /fdr base path used by GitHub Pages.
+// them correct under the /companion.grab.food base path used by GitHub Pages.
 const manifest = (): MetadataRoute.Manifest => ({
-  name: 'FDR — Food & Drink Randomizer',
-  short_name: 'FDR',
+  name: 'Grab Food Companion — Food & Drink Randomizer',
+  short_name: 'Grab Food Companion',
   description:
     'Spin the reel and let fate pick your next meal, with a weekly schedule and a reusable dish list.',
   start_url: './',

@@ -50,7 +50,7 @@ export async function generateMetadata({
   const schedule = getSchedule(slug);
   if (!schedule) return {};
   return {
-    title: `${schedule.label} | FDR`,
+    title: `${schedule.label} | Grab Food Companion`,
     description: schedule.description,
     alternates: { canonical: `/schedule/${schedule.slug}/` },
   };

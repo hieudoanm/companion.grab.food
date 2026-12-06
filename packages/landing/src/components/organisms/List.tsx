@@ -4,6 +4,7 @@ import type { FC } from 'react';
 import { useMemo, useState } from 'react';
 import { PiMagnifyingGlass } from 'react-icons/pi';
 import { countries, drinks, foods, snacks, type Food } from '@/data';
+import { grabFoodSearchUrl } from '@/lib/grab';
 
 export type ListKind = 'foods' | 'drinks' | 'snacks';
 
@@ -152,8 +153,14 @@ export const CuisineList: FC<CuisineListProps> = ({
                     data-testid="cuisine-row"
                     className="border-base-content/5 border-b last:border-b-0">
                     <td className="px-4 py-2.5 font-medium whitespace-nowrap">
-                      <span className="mr-2">{food.emoji}</span>
-                      {food.label}
+                      <a
+                        href={grabFoodSearchUrl(food.label)}
+                        aria-label={`Search ${food.label} on GrabFood`}
+                        data-testid="grab-food-link"
+                        className="hover:text-primary transition-colors">
+                        <span className="mr-2">{food.emoji}</span>
+                        {food.label}
+                      </a>
                     </td>
                     <td className="text-base-content/60 px-4 py-2.5 whitespace-nowrap">
                       {cuisineEmoji(food.country)} {cuisineLabel(food.country)}

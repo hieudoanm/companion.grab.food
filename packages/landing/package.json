@@ -1,20 +1,20 @@
 {
-  "name": "@fdr/landing",
+  "name": "@companion.grab.food/landing",
   "version": "0.0.1",
   "private": true,
   "description": "Food & Drink Randomizer is a web application that helps you decide what to eat or drink by randomly selecting from a list of options.",
   "keywords": [
-    "fdr",
+    "grab-food",
     "food-drink",
     "randomizer"
   ],
-  "homepage": "https://hieudoanm.github.io/fdr",
+  "homepage": "https://hieudoanm.github.io/companion.grab.food",
   "bugs": {
-    "url": "https://github.com/hieudoanm/fdr/issues"
+    "url": "https://github.com/hieudoanm/companion.grab.food/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@github.com/hieudoanm/fdr.git"
+    "url": "git+ssh://git@github.com/hieudoanm/companion.grab.food.git"
   },
   "license": "MIT",
   "author": {

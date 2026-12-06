@@ -2,7 +2,7 @@
 
 ## Setup
 
-pnpm install # repo root pnpm dev --filter=@hieudoanm.github.io/fdr # dev
+pnpm install # repo root pnpm dev --filter=@hieudoanm.github.io/companion.grab.food # dev
 server on :3000
 
 ## Commands
@@ -59,7 +59,7 @@ Update `docs/FEATURES.md` when shipping features.
 - **Test names describe behaviour**, e.g. `renders the theme toggle`.
 - **Playwright** specs in `e2e/` target the exported site. They run in CI
   (`landing-e2e` job) and locally with
-  `pnpm --filter @fdr/landing test:e2e`.
+  `pnpm --filter @companion.grab.food/landing test:e2e`.
 - **Coverage is a gate.** A new branch or component needs a test that exercises
   it.
 
@@ -71,28 +71,28 @@ manual dispatch:
 1. **CLI check** — `cargo fmt --all -- --check`, `cargo clippy --workspace
 --all-targets -- -D warnings`, `cargo test`.
 2. **CLI build** (non-PR) — `cargo build --release` on ubuntu/macos/windows;
-   uploads renamed `fdr-*` and `fdr-mcp-*` binaries as artifacts.
+   uploads renamed `grab-food-*` and `grab-food-mcp-*` binaries as artifacts.
 3. Checkout, pnpm 12.16.1, Node from `.nvmrc`, cached pnpm store.
 4. `pnpm install --frozen-lockfile`.
 5. `pnpm typecheck`, `pnpm lint`, `pnpm test`.
-6. `pnpm build` with `BASE_PATH=/fdr`.
+6. `pnpm build` with `BASE_PATH=/companion.grab.food`.
 7. `touch packages/landing/out/.nojekyll`, upload `packages/landing/out` as the Pages
    artifact.
 8. A **landing-e2e** job installs Chromium and runs `pnpm test:e2e`; the
-   Playwright webServer rebuilds `out/` with `BASE_PATH=''` (no `/fdr` prefix)
+   Playwright webServer rebuilds `out/` with `BASE_PATH=''` (no `/companion.grab.food` prefix)
    and serves it at the root.
 9. On `master`: a **release** job downloads the CLI artifacts, deletes the
    existing `latest` release/tag, and publishes a new GitHub Release; the
    Pages artifact is deployed with `actions/deploy-pages`.
 
-- **Base path is required.** GitHub Pages serves the project from `/fdr`, so
+- **Base path is required.** GitHub Pages serves the project from `/companion.grab.food`, so
   `next.config.ts` reads `BASE_PATH`. Links and assets must stay relative or
   base-path-aware.
 - **Pages source is a repo setting.** Set Settings → Pages → Source to
   **GitHub Actions** once; the workflow cannot do it.
 - **Build outputs are cached by Turborepo.** `out/**` is listed in
   `turbo.json` so a cached build still produces the Pages artifact.
-- **The site is live at** <https://hieudoanm.github.io/fdr>.
+- **The site is live at** <https://hieudoanm.github.io/companion.grab.food>.
 
 ## Gotchas
 
@@ -105,4 +105,4 @@ manual dispatch:
   `/foods/wheel/`, not `/foods/wheel`.
 - **Playwright specs cover the real routes** (`/`, `/foods/*`, `/drinks/*`,
   `/schedule/`). They run in CI and locally with
-  `pnpm --filter @fdr/landing test:e2e`.
+  `pnpm --filter @companion.grab.food/landing test:e2e`.

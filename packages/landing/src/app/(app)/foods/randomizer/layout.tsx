@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import type { FC, ReactNode } from 'react';
 
 export const metadata: Metadata = {
-  title: 'Food Randomizer | FDR',
+  title: 'Food Randomizer | Grab Food Companion',
   description: "Can't decide what to eat? Spin the reel and let fate choose.",
   alternates: { canonical: '/foods/randomizer/' },
 };

@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import Navbar from '../Navbar';
 
 const PROPS = {
-  name: 'FDR',
+  name: 'Grab Food Companion',
   logoSrc: '/icons/icon.svg',
   links: [],
   groups: [
@@ -19,16 +19,16 @@ const PROPS = {
       items: [{ href: '/schedule/vietnam', label: 'Vietnam' }],
     },
   ],
-  githubUrl: 'https://github.com/hieudoanm/fdr',
+  githubUrl: 'https://github.com/hieudoanm/companion.grab.food',
 };
 
 describe('Navbar', () => {
   it('renders the brand and GitHub link', () => {
     render(<Navbar {...PROPS} />);
-    expect(screen.getByText('FDR')).toBeInTheDocument();
+    expect(screen.getByText('Grab Food Companion')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
       'href',
-      'https://github.com/hieudoanm/fdr'
+      'https://github.com/hieudoanm/companion.grab.food'
     );
   });
 

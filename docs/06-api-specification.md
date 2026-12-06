@@ -1,3 +1,3 @@
 # 06 — API Specification
 
-REST contract, status codes, and error envelope for Food Drink FDR.
+REST contract, status codes, and error envelope for Food Drink Grab Food Companion.

@@ -6,10 +6,10 @@ import { ServiceWorker } from '@/components/atoms/ServiceWorker';
 import Navbar from '@/components/molecules/Navbar';
 import { OfflineBadge } from '@/components/atoms/OfflineBadge';
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('fdr-theme');if(!t){t='fdr-dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('grab-food-theme');if(!t){t='grab-food-dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
 
 export const metadata: Metadata = {
-  title: 'FDR',
+  title: 'Grab Food Companion',
   description: 'Spin the reel and let fate pick your next meal',
   keywords: [
     'food randomizer',
@@ -20,13 +20,18 @@ export const metadata: Metadata = {
     'meal planner',
     'food wheel',
   ],
-  authors: [{ name: 'hieudoan', url: 'https://github.com/hieudoanm/fdr' }],
+  authors: [
+    {
+      name: 'hieudoan',
+      url: 'https://github.com/hieudoanm/companion.grab.food',
+    },
+  ],
   category: 'lifestyle',
-  metadataBase: new URL('https://hieudoanm.github.io/fdr/'),
+  metadataBase: new URL('https://hieudoanm.github.io/companion.grab.food/'),
   openGraph: {
     type: 'website',
-    siteName: 'FDR',
-    url: 'https://hieudoanm.github.io/fdr/',
+    siteName: 'Grab Food Companion',
+    url: 'https://hieudoanm.github.io/companion.grab.food/',
     title: 'Spin the wheel, eat better',
     description:
       'Spin the reel and let fate pick your next meal, with a weekly schedule and a reusable dish list.',
@@ -35,7 +40,7 @@ export const metadata: Metadata = {
         url: '/og.png',
         width: 1280,
         height: 640,
-        alt: 'FDR — Spin the wheel, eat better',
+        alt: 'Grab Food Companion — Spin the wheel, eat better',
       },
     ],
   },
@@ -49,7 +54,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
-    title: 'FDR',
+    title: 'Grab Food Companion',
   },
   icons: {
     apple: [
@@ -68,7 +73,7 @@ export const viewport: Viewport = {
 
 const inter = Inter({ subsets: ['latin'] });
 
-const GITHUB_URL = 'https://github.com/hieudoanm/fdr';
+const GITHUB_URL = 'https://github.com/hieudoanm/companion.grab.food';
 const LOGO = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/logo.svg`;
 
 const TOOL_ITEMS = (base: string) => [
@@ -106,25 +111,25 @@ const JSON_LD = {
   '@graph': [
     {
       '@type': 'WebSite',
-      name: 'FDR',
-      url: 'https://hieudoanm.github.io/fdr/',
+      name: 'Grab Food Companion',
+      url: 'https://hieudoanm.github.io/companion.grab.food/',
       description: 'Spin the reel and let fate pick your next meal',
     },
     {
       '@type': 'WebApplication',
-      name: 'FDR',
+      name: 'Grab Food Companion',
       applicationCategory: 'LifestyleApplication',
       description:
         'Spin the reel and let fate pick your next meal, with a weekly schedule and a reusable dish list.',
-      url: 'https://hieudoanm.github.io/fdr/',
-      codeRepository: 'https://github.com/hieudoanm/fdr',
+      url: 'https://hieudoanm.github.io/companion.grab.food/',
+      codeRepository: 'https://github.com/hieudoanm/companion.grab.food',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     },
   ],
 };
 
 const RootLayout: FC<{ children: ReactNode }> = ({ children }) => (
-  <html lang="en" data-theme="fdr-dark" className={inter.className}>
+  <html lang="en" data-theme="grab-food-dark" className={inter.className}>
     <body className="bg-base-100 text-base-content h-screen overflow-y-auto">
       <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       <script
@@ -132,7 +137,7 @@ const RootLayout: FC<{ children: ReactNode }> = ({ children }) => (
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
       <Navbar
-        name="FDR"
+        name="Grab Food Companion"
         logoSrc={LOGO}
         links={NAV_LINKS}
         groups={NAV_GROUPS}

@@ -2,13 +2,13 @@
 //!
 //! Tools read the bundled static JSON directly and return both human-readable
 //! text and `structuredContent` matching each tool's `outputSchema`.
-//! Configure an MCP client with: `fdr mcp`
+//! Configure an MCP client with: `grab-food mcp`
 
 use crate::data::{self, Filters, Food};
 use serde_json::{Value, json};
 use std::io::{BufRead, Write};
 
-const SERVER_INFO: &str = "fdr-mcp";
+const SERVER_INFO: &str = "grab-food-mcp";
 const PROTOCOL_VERSION: &str = "2025-11-25";
 
 fn arg(params: &Value, key: &str) -> Option<String> {

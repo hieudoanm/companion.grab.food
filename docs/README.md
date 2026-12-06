@@ -1,4 +1,4 @@
-# Food Drink FDR — Product Specification
+# Grab Food Companion — Product Specification
 
 Product strategy · Functional requirements · Architecture · Data model ·
 Delivery roadmap
@@ -29,15 +29,15 @@ Delivery roadmap
 
 ## 1. Product vision
 
-Food Drink FDR is a hybrid application built with Next.js, Tauri, and
+Grab Food Companion is a hybrid application built with Next.js, Tauri, and
 TypeScript, running on web, desktop, and mobile.
 
 ## 2. Target users
 
-| Persona   | Primary need                       | Desired outcome                                    |
-| --------- | ---------------------------------- | -------------------------------------------------- |
-| End user  | Use Food Drink FDR on any device | Cross-platform access to food drink fdr features |
-| Developer | Build and extend Food Drink FDR  | Reproducible development and deployment            |
+| Persona   | Primary need                          | Desired outcome                                        |
+| --------- | ------------------------------------- | ------------------------------------------------------ |
+| End user  | Use Grab Food Companion on any device | Cross-platform access to food drink grab-food features |
+| Developer | Build and extend Grab Food Companion  | Reproducible development and deployment                |
 
 ## 3. Scope and priorities
 
@@ -51,11 +51,11 @@ specification.
 
 ## 5. User journeys
 
-### Journey A — Use Food Drink FDR
+### Journey A — Use Grab Food Companion
 
-Goal: complete a core workflow in Food Drink FDR.
+Goal: complete a core workflow in Grab Food Companion.
 
-1. Open Food Drink FDR.
+1. Open Grab Food Companion.
 2. Select a feature.
 3. Complete the task.
 

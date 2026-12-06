@@ -1,4 +1,4 @@
-# FDR
+# Grab Food Companion
 
 > Can't decide what to eat? Spin the reel and let fate pick your next meal.
 
@@ -10,7 +10,7 @@ A food randomizer built with Next.js, Tailwind CSS, DaisyUI.
   🇯🇵, Thailand 🇹🇭, Vietnam 🇻🇳, Mexico 🇲🇽)
 - Cuisine picker with search, filter chips and expandable groups
 - Spin with a button or Space / Enter; landed dishes link to Google search
-- Light `fdr` / dark `fdr-dark` themes with persisted preference
+- Light `grab-food` / dark `grab-food-dark` themes with persisted preference
 - Weekly food schedules (Sheldon, Vietnam, United Kingdom)
 
 ## Development

@@ -1,7 +1,7 @@
-const CACHE_NAME = 'fdr-v5';
+const CACHE_NAME = 'grab-food-v5';
 
 // Relative URLs resolve against this script's location, so precaching works
-// both at the domain root and under the /fdr base path.
+// both at the domain root and under the /companion.grab.food base path.
 const PRECACHE_URLS = [
   './',
   'foods/wheel/',

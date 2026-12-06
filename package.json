@@ -1,8 +1,8 @@
 {
-  "name": "@fdr/workspace",
+  "name": "@companion.grab.food/workspace",
   "version": "0.0.1",
   "private": true,
-  "description": "FDR - Food & Drink",
+  "description": "Grab Food Companion",
   "license": "MIT",
   "author": {
     "name": "hieudoanm",

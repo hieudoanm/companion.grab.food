@@ -14,11 +14,11 @@ import type { DownloadCell } from '@/components/templates/DownloadsTemplate';
 export const metadata: Metadata = {
   title: 'Downloads',
   description:
-    'Download the fdr CLI for macOS, Windows, and Linux from the latest GitHub release.',
+    'Download the grab-food CLI for macOS, Windows, and Linux from the latest GitHub release.',
   alternates: { canonical: '/downloads/' },
 };
 
-const GITHUB = 'https://github.com/hieudoanm/fdr';
+const GITHUB = 'https://github.com/hieudoanm/companion.grab.food';
 const RELEASES = `${GITHUB}/releases/latest/download`;
 const RELEASE_PAGE = `${GITHUB}/releases/latest`;
 
@@ -30,7 +30,7 @@ const CLI: DownloadCell[] = [
     assets: [
       {
         label: 'Apple Silicon',
-        href: `${RELEASES}/cli-fdr-aarch64-apple-darwin`,
+        href: `${RELEASES}/cli-grab-food-aarch64-apple-darwin`,
       },
     ],
   },
@@ -39,7 +39,7 @@ const CLI: DownloadCell[] = [
     icon: PiAppleLogo,
     desc: 'Intel-based Macs.',
     assets: [
-      { label: 'Intel', href: `${RELEASES}/cli-fdr-x86_64-apple-darwin` },
+      { label: 'Intel', href: `${RELEASES}/cli-grab-food-x86_64-apple-darwin` },
     ],
   },
   {
@@ -47,7 +47,10 @@ const CLI: DownloadCell[] = [
     icon: PiLinuxLogo,
     desc: 'x86_64 GNU/Linux distributions.',
     assets: [
-      { label: 'x86_64', href: `${RELEASES}/cli-fdr-x86_64-unknown-linux-gnu` },
+      {
+        label: 'x86_64',
+        href: `${RELEASES}/cli-grab-food-x86_64-unknown-linux-gnu`,
+      },
     ],
   },
   {
@@ -55,7 +58,10 @@ const CLI: DownloadCell[] = [
     icon: PiWindowsLogo,
     desc: 'Windows 10/11, x86_64.',
     assets: [
-      { label: '.exe', href: `${RELEASES}/cli-fdr-x86_64-pc-windows-msvc.exe` },
+      {
+        label: '.exe',
+        href: `${RELEASES}/cli-grab-food-x86_64-pc-windows-msvc.exe`,
+      },
     ],
   },
 ];
@@ -64,8 +70,8 @@ const MODELS: DownloadCell[] = [];
 
 const Downloads: FC = () => (
   <DownloadsTemplate
-    title="Download fdr"
-    tagline="The fdr command-line tool as prebuilt binaries."
+    title="Download grab-food"
+    tagline="The grab-food command-line tool as prebuilt binaries."
     releaseUrl={RELEASE_PAGE}
     sections={[
       { icon: PiTerminal, title: 'CLI', cells: CLI, dropdown: true },

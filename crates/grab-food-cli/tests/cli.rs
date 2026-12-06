@@ -1,14 +1,14 @@
-//! End-to-end tests for the `fdr` binary subcommands.
+//! End-to-end tests for the `grab-food` binary subcommands.
 
 use std::io::{Read, Write};
 use std::process::{Child, Command, Stdio};
 use std::time::Duration;
 
-fn fdr(args: &[&str]) -> std::process::Output {
-    Command::new(env!("CARGO_BIN_EXE_fdr"))
+fn grab_food(args: &[&str]) -> std::process::Output {
+    Command::new(env!("CARGO_BIN_EXE_grab-food"))
         .args(args)
         .output()
-        .expect("run fdr")
+        .expect("run grab-food")
 }
 
 fn stdout(output: &std::process::Output) -> String {
@@ -21,7 +21,7 @@ fn stderr(output: &std::process::Output) -> String {
 
 #[test]
 fn countries_lists_cuisines() {
-    let out = fdr(&["countries"]);
+    let out = grab_food(&["countries"]);
     assert!(out.status.success());
     let text = stdout(&out);
     assert!(text.lines().count() >= 10);
@@ -30,7 +30,7 @@ fn countries_lists_cuisines() {
 
 #[test]
 fn foods_limit_prints_requested_count() {
-    let out = fdr(&["foods", "--limit", "3"]);
+    let out = grab_food(&["foods", "--limit", "3"]);
     assert!(out.status.success());
     assert_eq!(stdout(&out).lines().count(), 3);
     assert!(stderr(&out).contains("shown"));
@@ -38,7 +38,7 @@ fn foods_limit_prints_requested_count() {
 
 #[test]
 fn foods_filters_by_country() {
-    let out = fdr(&["foods", "--country", "japanese", "--limit", "2"]);
+    let out = grab_food(&["foods", "--country", "japanese", "--limit", "2"]);
     assert!(out.status.success());
     for line in stdout(&out).lines() {
         assert!(line.contains("japanese"), "{line}");
@@ -47,18 +47,18 @@ fn foods_filters_by_country() {
 
 #[test]
 fn foods_search_and_subcategory_filters() {
-    let out = fdr(&["foods", "--search", "sushi"]);
+    let out = grab_food(&["foods", "--search", "sushi"]);
     assert!(out.status.success());
     assert!(stdout(&out).lines().count() > 0);
 
-    let out = fdr(&["foods", "--subcategory", "zzz-no-match"]);
+    let out = grab_food(&["foods", "--subcategory", "zzz-no-match"]);
     assert!(out.status.success());
     assert!(stdout(&out).contains("No foods match"));
 }
 
 #[test]
 fn foods_random_prints_one_item() {
-    let out = fdr(&["foods", "--random"]);
+    let out = grab_food(&["foods", "--random"]);
     assert!(out.status.success());
     assert_eq!(stdout(&out).lines().count(), 1);
 }
@@ -66,7 +66,7 @@ fn foods_random_prints_one_item() {
 #[test]
 fn drinks_and_snacks_list_items() {
     for cmd in ["drinks", "snacks"] {
-        let out = fdr(&[cmd, "--limit", "2"]);
+        let out = grab_food(&[cmd, "--limit", "2"]);
         assert!(out.status.success(), "{cmd}");
         assert_eq!(stdout(&out).lines().count(), 2, "{cmd}");
     }
@@ -75,7 +75,7 @@ fn drinks_and_snacks_list_items() {
 #[test]
 fn pick_each_kind_prints_one_item() {
     for kind in ["foods", "drinks", "snacks", "any"] {
-        let out = fdr(&["pick", kind]);
+        let out = grab_food(&["pick", kind]);
         assert!(out.status.success(), "pick {kind}");
         assert_eq!(stdout(&out).lines().count(), 1, "pick {kind}");
     }
@@ -83,21 +83,21 @@ fn pick_each_kind_prints_one_item() {
 
 #[test]
 fn pick_with_filters() {
-    let out = fdr(&["pick", "foods", "--country", "italian"]);
+    let out = grab_food(&["pick", "foods", "--country", "italian"]);
     assert!(out.status.success());
     assert!(stdout(&out).contains("italian"));
 }
 
 #[test]
 fn pick_with_impossible_filter_exits_nonzero() {
-    let out = fdr(&["pick", "any", "--search", "zzz-no-match"]);
+    let out = grab_food(&["pick", "any", "--search", "zzz-no-match"]);
     assert!(!out.status.success());
     assert!(stderr(&out).contains("error:"));
 }
 
 #[test]
 fn schedules_lists_names() {
-    let out = fdr(&["schedules"]);
+    let out = grab_food(&["schedules"]);
     assert!(out.status.success());
     let text = stdout(&out);
     let names: Vec<&str> = text.lines().collect();
@@ -106,14 +106,14 @@ fn schedules_lists_names() {
 
 #[test]
 fn schedule_prints_entries() {
-    let out = fdr(&["schedule", "scheldon"]);
+    let out = grab_food(&["schedule", "scheldon"]);
     assert!(out.status.success());
     assert_eq!(stdout(&out).lines().count(), 7);
 }
 
 #[test]
 fn schedule_filters_by_week_and_day() {
-    let out = fdr(&["schedule", "vietnam", "--week", "1", "--day", "monday"]);
+    let out = grab_food(&["schedule", "vietnam", "--week", "1", "--day", "monday"]);
     assert!(out.status.success());
     let text = stdout(&out);
     let lines: Vec<&str> = text.lines().collect();
@@ -123,21 +123,21 @@ fn schedule_filters_by_week_and_day() {
 
 #[test]
 fn schedule_with_no_matches() {
-    let out = fdr(&["schedule", "scheldon", "--day", "funday"]);
+    let out = grab_food(&["schedule", "scheldon", "--day", "funday"]);
     assert!(out.status.success());
     assert!(stdout(&out).contains("No schedule entries match."));
 }
 
 #[test]
 fn schedule_unknown_name_exits_nonzero() {
-    let out = fdr(&["schedule", "nope"]);
+    let out = grab_food(&["schedule", "nope"]);
     assert!(!out.status.success());
     assert!(stderr(&out).contains("error:"));
 }
 
 #[test]
 fn stats_prints_dataset_counts() {
-    let out = fdr(&["stats"]);
+    let out = grab_food(&["stats"]);
     assert!(out.status.success());
     let text = stdout(&out);
     for label in [
@@ -154,13 +154,13 @@ fn stats_prints_dataset_counts() {
 
 #[test]
 fn mcp_runs_the_mcp_server_over_stdio() {
-    let mut child = Command::new(env!("CARGO_BIN_EXE_fdr"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_grab-food"))
         .args(["mcp"])
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::null())
         .spawn()
-        .expect("spawn fdr mcp");
+        .expect("spawn grab-food mcp");
     {
         let mut stdin = child.stdin.take().unwrap();
         writeln!(
@@ -186,7 +186,7 @@ fn mcp_runs_the_mcp_server_over_stdio() {
     let lines: Vec<&str> = stdout.lines().collect();
     assert_eq!(lines.len(), 2);
     let init: serde_json::Value = serde_json::from_str(lines[0]).unwrap();
-    assert_eq!(init["result"]["serverInfo"]["name"], "fdr-mcp");
+    assert_eq!(init["result"]["serverInfo"]["name"], "grab-food-mcp");
     let stats: serde_json::Value = serde_json::from_str(lines[1]).unwrap();
     assert!(stats["result"]["structuredContent"]["total_items"].is_u64());
 }
@@ -196,13 +196,13 @@ fn mcp_http_mode_binds_and_serves() {
     let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
     let port = listener.local_addr().unwrap().port();
     drop(listener);
-    let mut child = Command::new(env!("CARGO_BIN_EXE_fdr"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_grab-food"))
         .args(["mcp", "--http", &format!("127.0.0.1:{port}")])
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::null())
         .spawn()
-        .expect("spawn fdr mcp --http");
+        .expect("spawn grab-food mcp --http");
     std::thread::sleep(Duration::from_millis(400));
     assert!(child.try_wait().unwrap().is_none(), "server exited early");
     child.kill().unwrap();
@@ -212,14 +212,14 @@ fn mcp_http_mode_binds_and_serves() {
 #[test]
 fn help_and_version_work() {
     for args in [&["--help"][..], &["--version"][..]] {
-        let out = fdr(args);
+        let out = grab_food(args);
         assert!(out.status.success(), "{args:?}");
     }
 }
 
 #[test]
 fn missing_subcommand_fails() {
-    let out = fdr(&[]);
+    let out = grab_food(&[]);
     assert!(!out.status.success());
 }
 
@@ -227,13 +227,13 @@ fn missing_subcommand_fails() {
 fn tui_exits_promptly_without_a_terminal() {
     // Without a TTY the TUI either errors out or blocks on input; give it a
     // moment, then make sure the process is not left running.
-    let mut child: Child = Command::new(env!("CARGO_BIN_EXE_fdr"))
+    let mut child: Child = Command::new(env!("CARGO_BIN_EXE_grab-food"))
         .args(["tui"])
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::null())
         .spawn()
-        .expect("spawn fdr tui");
+        .expect("spawn grab-food tui");
     std::thread::sleep(Duration::from_millis(500));
     if child.try_wait().unwrap().is_none() {
         child.kill().unwrap();
@@ -245,13 +245,13 @@ fn tui_exits_promptly_without_a_terminal() {
 #[test]
 fn tui_reads_q_from_stdin_when_not_a_terminal() {
     // Best-effort: if the TUI manages to start reading stdin, 'q' should quit.
-    let mut child = Command::new(env!("CARGO_BIN_EXE_fdr"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_grab-food"))
         .args(["tui"])
         .stdin(Stdio::piped())
         .stdout(Stdio::null())
         .stderr(Stdio::null())
         .spawn()
-        .expect("spawn fdr tui");
+        .expect("spawn grab-food tui");
     if let Some(mut stdin) = child.stdin.take() {
         let _ = stdin.write_all(b"q");
     }

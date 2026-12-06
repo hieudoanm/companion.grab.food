@@ -1,3 +1,3 @@
 # 07 — UI/UX Design
 
-UI tokens, layout, states, and accessibility for Food Drink FDR.
+UI tokens, layout, states, and accessibility for Food Drink Grab Food Companion.

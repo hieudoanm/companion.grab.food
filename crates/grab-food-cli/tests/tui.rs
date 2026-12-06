@@ -2,7 +2,7 @@
 //! ratatui's headless `TestBackend`.
 
 use crossterm::event::KeyCode;
-use fdr_cli::tui::App;
+use grab_food_cli::tui::App;
 use ratatui::Terminal;
 use ratatui::backend::TestBackend;
 

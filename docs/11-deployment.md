@@ -1,4 +1,4 @@
-# FDR
+# Grab Food Companion
 
 > Can't decide what to eat? Spin the reel and let fate pick your next meal from
 > 32 dishes across six world cuisines. Runs everywhere: phone, tablet, laptop,
@@ -8,13 +8,13 @@
 ![macOS](https://img.shields.io/badge/macOS-13%2B-lightgrey)
 ![Windows](https://img.shields.io/badge/Windows-10%2B-blue)
 
-![fdr screenshot](https://raw.githubusercontent.com/hieudoanm/hieudoanm.github.io/refs/heads/master/packages/app/hybrid/shopping/store/public/screenshots/fdr/home.png)
+![grab-food screenshot](https://raw.githubusercontent.com/hieudoanm/hieudoanm.github.io/refs/heads/master/packages/app/hybrid/shopping/store/public/screenshots/companion.grab.food/home.png)
 
 ---
 
 ## Latest release
 
-- **Version:** `app-hybrid-food-drink-fdr-latest` — updates ship continuously.
+- **Version:** `app-hybrid-food-drink-grab-food-latest` — updates ship continuously.
 - **What's new:** see the [roadmap](ROADMAP) and [CONTRIBUTING](CONTRIBUTING).
 
 ---
@@ -36,22 +36,14 @@ Pick the file that matches your platform.
 | 7   | Windows  |        | x64          | 10.+         | [Download `.msi`][download-msi]            |                  |
 | 8   | Windows  |        | x64          | 10.+         | [Download `.exe`][download-exe]            | Portable         |
 
-[download-apk]:
-  https://github.com/hieudoanm/hieudoanm.github.io/releases/download/app-hybrid-food-drink-fdr-latest/fdr.apk
-[download-aab]:
-  https://github.com/hieudoanm/hieudoanm.github.io/releases/download/app-hybrid-food-drink-fdr-latest/fdr.aab
-[download-app-image]:
-  https://github.com/hieudoanm/hieudoanm.github.io/releases/download/app-hybrid-food-drink-fdr-latest/fdr.AppImage
-[download-deb]:
-  https://github.com/hieudoanm/hieudoanm.github.io/releases/download/app-hybrid-food-drink-fdr-latest/fdr.deb
-[download-rpm]:
-  https://github.com/hieudoanm/hieudoanm.github.io/releases/download/app-hybrid-food-drink-fdr-latest/fdr.rpm
-[download-dmg]:
-  https://github.com/hieudoanm/hieudoanm.github.io/releases/download/app-hybrid-food-drink-fdr-latest/fdr.dmg
-[download-msi]:
-  https://github.com/hieudoanm/hieudoanm.github.io/releases/download/app-hybrid-food-drink-fdr-latest/fdr.msi
-[download-exe]:
-  https://github.com/hieudoanm/hieudoanm.github.io/releases/download/app-hybrid-food-drink-fdr-latest/fdr.exe
+[download-apk]: https://github.com/hieudoanm/hieudoanm.github.io/releases/download/app-hybrid-food-drink-grab-food-latest/companion.grab.food.apk
+[download-aab]: https://github.com/hieudoanm/hieudoanm.github.io/releases/download/app-hybrid-food-drink-grab-food-latest/companion.grab.food.aab
+[download-app-image]: https://github.com/hieudoanm/hieudoanm.github.io/releases/download/app-hybrid-food-drink-grab-food-latest/companion.grab.food.AppImage
+[download-deb]: https://github.com/hieudoanm/hieudoanm.github.io/releases/download/app-hybrid-food-drink-grab-food-latest/companion.grab.food.deb
+[download-rpm]: https://github.com/hieudoanm/hieudoanm.github.io/releases/download/app-hybrid-food-drink-grab-food-latest/companion.grab.food.rpm
+[download-dmg]: https://github.com/hieudoanm/hieudoanm.github.io/releases/download/app-hybrid-food-drink-grab-food-latest/companion.grab.food.dmg
+[download-msi]: https://github.com/hieudoanm/hieudoanm.github.io/releases/download/app-hybrid-food-drink-grab-food-latest/companion.grab.food.msi
+[download-exe]: https://github.com/hieudoanm/hieudoanm.github.io/releases/download/app-hybrid-food-drink-grab-food-latest/companion.grab.food.exe
 
 ¹ The `.aab` bundle is used when submitting to the Google Play Store; install
 the `.apk` directly on devices instead. ² The `.dmg` is built for Apple Silicon
@@ -63,8 +55,7 @@ the `.apk` directly on devices instead. ² The `.dmg` is built for Apple Silicon
 > you can confirm the file you got is exactly the file we shipped. See
 > [SHA256SUMS.txt][checksums].
 
-[checksums]:
-  https://github.com/hieudoanm/hieudoanm.github.io/releases/download/app-hybrid-food-drink-fdr-latest/SHA256SUMS.txt
+[checksums]: https://github.com/hieudoanm/hieudoanm.github.io/releases/download/app-hybrid-food-drink-grab-food-latest/SHA256SUMS.txt
 
 ### Build from Source
 
@@ -72,7 +63,7 @@ Prefer to build it yourself? Clone, install, and build in three steps:
 
 ```bash
 git clone https://github.com/hieudoanm/hieudoanm.github.io.git
-cd packages/app/hybrid/food-drink/fdr
+cd packages/app/hybrid/food-drink/companion.grab.food
 pnpm install
 pnpm tauri build
 ```
@@ -100,10 +91,10 @@ Let the reel decide your next meal.
 ### 🔨 Project Foundation
 
 - Monorepo scaffold following the lingo app conventions
-  (`packages/app/hybrid/food-drink/fdr`)
+  (`packages/app/hybrid/food-drink/companion.grab.food`)
 - Next.js static export validated against Tauri's `out` expectations
 - Tauri desktop shell boots and loads the exported Next.js build
-- Shared design system: DaisyUI `fdr` theme (light default) with `fdr-dark`
+- Shared design system: DaisyUI `grab-food` theme (light default) with `grab-food-dark`
   toggle, base layout, navigation shell
 - CI: lint, typecheck, build web export, build Tauri desktop artifact
 - Unit test coverage thresholds enforced at 80% global
@@ -138,7 +129,7 @@ Let the reel decide your next meal.
 
 - **macOS:** Right-click the `.dmg` → "Open" to bypass Gatekeeper, then drag the
   app to your Applications folder.
-- **Linux (AppImage):** `chmod +x fdr.AppImage` then run it — no install
+- **Linux (AppImage):** `chmod +x grab-food.AppImage` then run it — no install
   needed.
 - **Windows:** SmartScreen may flag the `.msi` — click "More info" → "Run
   anyway".
@@ -173,7 +164,7 @@ CI builds every platform on pushes touching this app:
 | macOS    | `.dmg` (aarch64)    |
 | Windows  | `.msi` (x64)        |
 
-Artifacts attach to the `app-hybrid-education-fdr-latest` release tag with
+Artifacts attach to the `app-hybrid-education-grab-food-latest` release tag with
 versions stripped from filenames; `SHA256SUMS.txt` accompanies them.
 
 ## Updater

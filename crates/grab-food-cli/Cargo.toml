@@ -1,12 +1,12 @@
 [package]
-name = "fdr-cli"
+name = "grab-food-cli"
 version = "0.0.1"
 edition = "2021"
-description = "CLI for FDR food, drink, and snack data"
+description = "CLI for Grab Food Companion food, drink, and snack data"
 license = "MIT"
 
 [[bin]]
-name = "fdr"
+name = "grab-food"
 path = "src/main.rs"
 
 [dependencies]

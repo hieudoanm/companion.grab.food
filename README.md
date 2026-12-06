@@ -1,18 +1,18 @@
-# fdr
+# Grab Food Companion
 
-[![CI](https://github.com/hieudoanm/fdr/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/fdr/actions/workflows/ci.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/hieudoanm/companion.grab.food/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/companion.grab.food/actions/workflows/ci.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Topics: `food`, `randomizer`, `nextjs`, `static-site`
 
-**FDR (Food & Drink)** — Can't decide what to eat? Let fate choose.
+**Grab Food Companion (Food & Drink)** — Can't decide what to eat? Let fate choose.
 
-![FDR — Can't decide what to eat? Let fate choose.](assets/branding/png/og.png)
+![Grab Food Companion — Can't decide what to eat? Let fate choose.](assets/branding/png/og.png)
 
-FDR (Food & Drink) is a small, fast food-picker app: a static Next.js site
+Grab Food Companion (Food & Drink) is a small, fast food-picker app: a static Next.js site
 with a wheel, a dish randomizer, a searchable menu, and weekly dining
 schedules.
 
-[Live site](https://hieudoanm.github.io/fdr) · [Technical docs](./AGENTS.md) · [Product spec](./docs/README.md)
+[Live site](https://hieudoanm.github.io/companion.grab.food) · [Technical docs](./AGENTS.md) · [Product spec](./docs/README.md)
 
 ## Features
 
@@ -41,7 +41,7 @@ and desserts (`meal-snacks.csv`).
 ├── .github/workflows/ci.yaml   # lint → test → build → GitHub Pages deploy
 ├── docs/                       # product specification (00–12)
 ├── packages/
-│   └── landing/                # FDR: Next.js app + data
+│   └── landing/                # Grab Food Companion: Next.js app + data
 │       ├── data/               # CSV sources + generated JSON
 │       │   ├── csv/            # foods, countries, schedules
 │       │   └── json/           # generated from csv/
@@ -52,8 +52,8 @@ and desserts (`meal-snacks.csv`).
 │       ├── src/providers/      # service-worker registration
 │       └── e2e/                # Playwright specs
 ├── crates/
-│   ├── fdr-cli/                # `fdr` binary — query data, `fdr tui`
-│   └── fdr-mcp/                # `fdr-mcp` binary — MCP server (stdio + HTTP)
+│   ├── grab-food-cli/                # `grab-food` binary — query data, `grab-food tui`
+│   └── grab-food-mcp/                # `grab-food-mcp` binary — MCP server (stdio + HTTP)
 ├── AGENTS.md                   # technical reference for contributors/agents
 └── turbo.json                  # task graph and cache outputs
 ```
@@ -81,9 +81,9 @@ Root scripts fan out through Turborepo:
 Run a single package's script with pnpm's filter:
 
 ```bash
-pnpm --filter @fdr/landing test
-pnpm --filter @fdr/landing test:e2e     # builds, then runs Playwright on out/
-pnpm --filter @fdr/landing start        # serves out/ on :3000
+pnpm --filter @companion.grab.food/landing test
+pnpm --filter @companion.grab.food/landing test:e2e     # builds, then runs Playwright on out/
+pnpm --filter @companion.grab.food/landing start        # serves out/ on :3000
 ```
 
 ## Data model
@@ -119,29 +119,29 @@ node packages/landing/scripts/csv-to-json.mjs
 `.github/workflows/ci.yaml` runs on every push and pull request to `master`:
 
 1. **CLI check** — `cargo fmt --check`, `clippy -D warnings`, and `cargo test`
-   across the workspace (`fdr-cli` + `fdr-mcp`).
-2. **CLI build** — release binaries for `fdr` and `fdr-mcp` on
+   across the workspace (`grab-food-cli` + `grab-food-mcp`).
+2. **CLI build** — release binaries for `grab-food` and `grab-food-mcp` on
    Linux/macOS/Windows (non-PR events).
 3. **Landing build** — typecheck, lint, test, then **build** with
-   `BASE_PATH=/fdr`, producing `packages/landing/out`.
+   `BASE_PATH=/companion.grab.food`, producing `packages/landing/out`.
 4. On `master`, a **release** publishes the CLI binaries to a `latest`
    GitHub Release, and the static export is **deployed** to GitHub Pages.
 
 Set the repository's **Settings → Pages → Source** to **GitHub Actions** once;
 the workflow cannot configure that itself. The site is served from
-`https://hieudoanm.github.io/fdr`.
+`https://hieudoanm.github.io/companion.grab.food`.
 
 ## CLI & MCP
 
 Two Rust crates live in `crates/`:
 
-- **`fdr-cli`** — the `fdr` binary: `countries`, `foods`, `drinks`, `snacks`,
-  `pick`, `schedules`, `schedule`, `stats`, `fdr mcp`, and `fdr tui`. Reads
-  the static JSON under `packages/landing/src/data/json/` (`FDR_DATA_DIR`
+- **`grab-food-cli`** — the `grab-food` binary: `countries`, `foods`, `drinks`, `snacks`,
+  `pick`, `schedules`, `schedule`, `stats`, `grab-food mcp`, and `grab-food tui`. Reads
+  the static JSON under `packages/landing/src/data/json/` (`GRAB_FOOD_DATA_DIR`
   overrides).
-- **`fdr-mcp`** — the `fdr-mcp` binary: a standalone MCP server exposing the
+- **`grab-food-mcp`** — the `grab-food-mcp` binary: a standalone MCP server exposing the
   same data as tools (`list_foods`, `pick_meal`, `get_schedule`, …). It is a
-  thin wrapper over `fdr_cli::mcp`; `fdr mcp` runs the identical server.
+  thin wrapper over `grab_food_cli::mcp`; `grab-food mcp` runs the identical server.
   stdio by default, or `--http 127.0.0.1:8080` for streamable HTTP at
   `http://<addr>/mcp` (the transport used by ChatGPT connectors and remote
   Claude clients). `--token <token>` or `MCP_AUTH_TOKEN` requires
@@ -149,8 +149,8 @@ Two Rust crates live in `crates/`:
 
 ```bash
 cargo build --release --workspace
-cargo run -p fdr-cli -- stats
-cargo run -p fdr-cli -- mcp --http 127.0.0.1:8080
+cargo run -p grab-food-cli -- stats
+cargo run -p grab-food-cli -- mcp --http 127.0.0.1:8080
 ```
 
 ## Contributing

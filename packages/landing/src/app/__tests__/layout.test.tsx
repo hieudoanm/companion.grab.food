@@ -23,12 +23,15 @@ describe('RootLayout', () => {
         <div />
       </RootLayout>
     );
-    expect(document.documentElement).toHaveAttribute('data-theme', 'fdr-dark');
+    expect(document.documentElement).toHaveAttribute(
+      'data-theme',
+      'grab-food-dark'
+    );
   });
 });
 
 describe('metadata', () => {
   it('has correct title', () => {
-    expect(metadata.title).toBe('FDR');
+    expect(metadata.title).toBe('Grab Food Companion');
   });
 });

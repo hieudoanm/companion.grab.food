@@ -3,9 +3,9 @@
 import type { FC } from 'react';
 import { PiMoon, PiSun } from 'react-icons/pi';
 
-export const THEME_STORAGE_KEY = 'fdr-theme';
-export const LIGHT_THEME = 'fdr-light';
-export const DARK_THEME = 'fdr-dark';
+export const THEME_STORAGE_KEY = 'grab-food-theme';
+export const LIGHT_THEME = 'grab-food-light';
+export const DARK_THEME = 'grab-food-dark';
 
 const toggleTheme = () => {
   const root = document.documentElement;

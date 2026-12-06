@@ -4,7 +4,7 @@ import path from 'path';
 test('page has correct title', async ({ page }) => {
   await page.goto('/');
 
-  await expect(page).toHaveTitle('FDR');
+  await expect(page).toHaveTitle('Grab Food Companion');
 });
 
 test('home lists the app tools', async ({ page }) => {

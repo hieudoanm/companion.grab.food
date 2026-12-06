@@ -119,7 +119,7 @@ const HomePage: NextPage = () => {
               <span className="text-primary">what to eat?</span>
             </>
           }
-          description="Spin the wheel, roll the reel, or follow a weekly schedule — FDR turns dinner indecision into a game."
+          description="Spin the wheel, roll the reel, or follow a weekly schedule — Grab Food Companion turns dinner indecision into a game."
           primary={{ label: 'Spin the wheel', href: '/foods/wheel/' }}
           secondary={{
             label: 'Try the randomizer',
@@ -169,16 +169,16 @@ const HomePage: NextPage = () => {
           primary={{ label: 'Download', href: '/downloads/' }}
           secondary={{
             label: 'View Docs',
-            href: 'https://github.com/hieudoanm/fdr#readme',
+            href: 'https://github.com/hieudoanm/companion.grab.food#readme',
             external: true,
           }}
         />
       </main>
 
       <Footer
-        name="fdr"
+        name="grab-food"
         tagline="Food & Drink · Static site · MIT licensed"
-        githubUrl="https://github.com/hieudoanm/fdr"
+        githubUrl="https://github.com/hieudoanm/companion.grab.food"
       />
     </div>
   );

@@ -3,8 +3,8 @@ import manifest from '../manifest';
 describe('manifest', () => {
   it('returns a standalone web app manifest', () => {
     const result = manifest();
-    expect(result.name).toContain('FDR');
-    expect(result.short_name).toBe('FDR');
+    expect(result.name).toContain('Grab Food Companion');
+    expect(result.short_name).toBe('Grab Food Companion');
     expect(result.display).toBe('standalone');
     expect(result.start_url).toBe('./');
     expect(result.scope).toBe('./');

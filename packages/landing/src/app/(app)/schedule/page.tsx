@@ -6,7 +6,7 @@ import {
 import { listSchedules } from '@/data';
 
 export const metadata: Metadata = {
-  title: 'Food Schedules | FDR',
+  title: 'Food Schedules | Grab Food Companion',
   description: 'Pick a weekly dining schedule to inspect',
   alternates: { canonical: '/schedule/' },
 };

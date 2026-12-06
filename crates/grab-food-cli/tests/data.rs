@@ -1,6 +1,6 @@
-//! Tests for the `fdr_cli::data` access layer.
+//! Tests for the `grab_food_cli::data` access layer.
 
-use fdr_cli::data::{
+use grab_food_cli::data::{
     Filters, countries, data_dir, drinks, foods, format_food, format_schedule, pick, rng, schedule,
     schedules, snacks,
 };
@@ -13,13 +13,13 @@ fn data_dir_points_at_json_directory() {
 }
 
 #[test]
-fn data_dir_honors_fdr_data_dir_override() {
+fn data_dir_honors_grab_food_data_dir_override() {
     let expected = data_dir();
     // Point the override at the same directory other tests resolve, so
     // concurrent data loads are unaffected.
-    unsafe { std::env::set_var("FDR_DATA_DIR", &expected) };
+    unsafe { std::env::set_var("GRAB_FOOD_DATA_DIR", &expected) };
     assert_eq!(data_dir(), expected);
-    unsafe { std::env::remove_var("FDR_DATA_DIR") };
+    unsafe { std::env::remove_var("GRAB_FOOD_DATA_DIR") };
 }
 
 #[test]

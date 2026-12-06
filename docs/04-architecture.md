@@ -31,17 +31,17 @@ All routes prerender as static content.
 
 ## Theming
 
-- Two custom DaisyUI v5 themes in `themes.css`: `fdr` (light, default) and
-  `fdr-dark`
-- `<html data-theme="fdr">` server-rendered; an inline script in `layout.tsx`
-  reads `localStorage['fdr:theme']` before first paint
+- Two custom DaisyUI v5 themes in `themes.css`: `grab-food` (light, default) and
+  `grab-food-dark`
+- `<html data-theme="grab-food">` server-rendered; an inline script in `layout.tsx`
+  reads `localStorage['grab-food:theme']` before first paint
 
 ## Static Assets & Base Path
 
 Runtime asset URLs are prefixed via `NEXT_PUBLIC_BASE_PATH`. Consequences:
 
 - Dev builds: empty prefix → `/audio/3/...`
-- Web deploy: `/downloads/fdr/data/...`
+- Web deploy: `/downloads/companion.grab.food/data/...`
 
 ## Tauri Shell
 
@@ -58,7 +58,7 @@ permissions scoped in `capabilities/default.json`, updater configured in
 | Runtime    | Node 26.13.0 (`.nvmrc`), pnpm 12.16.1                |
 | Monorepo   | pnpm workspaces + Turborepo                          |
 | Framework  | Next.js 16 App Router, React 19, TypeScript 6        |
-| Styling    | Tailwind CSS 4 + DaisyUI 5 (`fdr` theme)             |
+| Styling    | Tailwind CSS 4 + DaisyUI 5 (`grab-food` theme)       |
 | Icons      | `react-icons`                                        |
 | State/data | Static JSON                                          |
 | Tests      | Vitest + Testing Library (jsdom), Playwright for e2e |
@@ -77,16 +77,16 @@ pnpm typecheck        # turbo run typecheck (tsc --noEmit)
 pnpm test             # turbo run test (Vitest, 80% coverage thresholds)
 pnpm format           # turbo run format (Prettier, writes)
 
-pnpm --filter @fdr/landing test:e2e     # Playwright
+pnpm --filter @companion.grab.food/landing test:e2e     # Playwright
 node packages/landing/scripts/csv-to-json.mjs  # regenerate JSON from CSV
 
-cargo build --workspace                # build fdr + fdr-mcp (crates/*)
+cargo build --workspace                # build grab-food + grab-food-mcp (crates/*)
 cargo test --workspace                 # Rust tests
 cargo clippy --workspace --all-targets -- -D warnings
 cargo fmt --all -- --check
-./target/debug/fdr --help              # countries/foods/drinks/snacks/pick/schedules/schedule/stats/mcp/tui
-./target/debug/fdr mcp                 # run the MCP server over stdio
-./target/debug/fdr-mcp --help          # same server as a standalone binary: stdio, or --http <addr> [--token]
+./target/debug/grab-food --help              # countries/foods/drinks/snacks/pick/schedules/schedule/stats/mcp/tui
+./target/debug/grab-food mcp                 # run the MCP server over stdio
+./target/debug/grab-food-mcp --help          # same server as a standalone binary: stdio, or --http <addr> [--token]
 ```
 
 ## Workspace layout
@@ -103,8 +103,8 @@ cargo fmt --all -- --check
 | `packages/landing/src/components/atoms`     | `Badge`, `OfflineBadge`, `ServiceWorker`                                                                                                                                                |
 | `packages/landing/e2e`                      | Playwright specs                                                                                                                                                                        |
 | `packages/landing/scripts`                  | `csv-to-json.mjs` — regenerates `src/data/json/` from `src/data/csv/`                                                                                                                   |
-| `crates/fdr-cli`                            | Rust CLI (`fdr` binary) over the static JSON data; `src/lib.rs` exposes `fdr_cli::{data,tui,mcp,mcp_http}` — `fdr mcp` runs the MCP server in-process                                   |
-| `crates/fdr-mcp`                            | Standalone `fdr-mcp` binary: thin wrapper re-exporting `fdr_cli::mcp`/`mcp_http` (stdio or streamable-HTTP JSON-RPC tools)                                                              |
+| `crates/grab-food-cli`                      | Rust CLI (`grab-food` binary) over the static JSON data; `src/lib.rs` exposes `grab_food_cli::{data,tui,mcp,mcp_http}` — `grab-food mcp` runs the MCP server in-process                 |
+| `crates/grab-food-mcp`                      | Standalone `grab-food-mcp` binary: thin wrapper re-exporting `grab_food_cli::mcp`/`mcp_http` (stdio or streamable-HTTP JSON-RPC tools)                                                  |
 
 ## Architecture
 
@@ -120,8 +120,8 @@ cargo fmt --all -- --check
   otherwise.
 - **Components are `FC`; pages are `NextPage`.**
 - **Path alias.** `@/*` maps to `packages/landing/src/*`.
-- **Theme.** `layout.tsx` renders the single `fdr` light theme via
-  `data-theme="fdr"`; theme colors live in `src/styles/globals.css`.
+- **Theme.** `layout.tsx` renders the single `grab-food` light theme via
+  `data-theme="grab-food"`; theme colors live in `src/styles/globals.css`.
 
 ## Data conventions
 

@@ -1,4 +1,4 @@
-//! End-to-end tests for the `fdr-mcp` binary: stdio JSON-RPC framing and the
+//! End-to-end tests for the `grab-food-mcp` binary: stdio JSON-RPC framing and the
 //! `--http` transport entrypoint.
 
 use serde_json::Value;
@@ -13,13 +13,13 @@ fn free_port() -> u16 {
 }
 
 fn spawn(args: &[&str]) -> Child {
-    Command::new(env!("CARGO_BIN_EXE_fdr-mcp"))
+    Command::new(env!("CARGO_BIN_EXE_grab-food-mcp"))
         .args(args)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::null())
         .spawn()
-        .expect("spawn fdr-mcp")
+        .expect("spawn grab-food-mcp")
 }
 
 #[test]
@@ -62,7 +62,7 @@ fn stdio_answers_requests_and_reports_parse_errors() {
 
     let init: Value = serde_json::from_str(lines[0]).unwrap();
     assert_eq!(init["id"], serde_json::json!(1));
-    assert_eq!(init["result"]["serverInfo"]["name"], "fdr-mcp");
+    assert_eq!(init["result"]["serverInfo"]["name"], "grab-food-mcp");
 
     let stats: Value = serde_json::from_str(lines[1]).unwrap();
     assert_eq!(stats["id"], serde_json::json!(2));
@@ -94,7 +94,7 @@ fn http_mode_serves_mcp_and_rejects_bad_json() {
 
     let body = post(r#"{"jsonrpc":"2.0","id":1,"method":"initialize"}"#);
     let response: Value = serde_json::from_str(&body).expect("json response");
-    assert_eq!(response["result"]["serverInfo"]["name"], "fdr-mcp");
+    assert_eq!(response["result"]["serverInfo"]["name"], "grab-food-mcp");
 
     let body = post("garbage{");
     let response: Value = serde_json::from_str(&body).expect("json response");
@@ -106,7 +106,7 @@ fn http_mode_serves_mcp_and_rejects_bad_json() {
 
 #[test]
 fn http_mode_with_unbindable_addr_exits_nonzero() {
-    let output = Command::new(env!("CARGO_BIN_EXE_fdr-mcp"))
+    let output = Command::new(env!("CARGO_BIN_EXE_grab-food-mcp"))
         .args(["--http", "not-an-address"])
         .stderr(Stdio::null())
         .output()

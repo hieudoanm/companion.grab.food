@@ -1,13 +1,13 @@
-# Contributing to fdr
+# Contributing to Grab Food Companion
 
-Thanks for contributing to FDR (Food & Drink), a static Next.js food-picker
+Thanks for contributing to Grab Food Companion (Food & Drink), a static Next.js food-picker
 site.
 
 ## Setup
 
 ```bash
-git clone https://github.com/hieudoanm/fdr.git
-cd fdr
+git clone https://github.com/hieudoanm/companion.grab.food.git
+cd grab-food
 pnpm install
 ```
 

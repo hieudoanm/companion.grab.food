@@ -1,10 +1,11 @@
 import type { NextConfig } from 'next';
 
 const NODE_ENV = process.env.NODE_ENV ?? 'development';
-// `BASE_PATH` env wins when set (CI passes /fdr; e2e passes '' for a root
+// `BASE_PATH` env wins when set (CI passes /companion.grab.food; e2e passes '' for a root
 // build that `serve out` can host at localhost:3000).
 const BASE_PATH =
-  process.env.BASE_PATH ?? (NODE_ENV === 'production' ? '/fdr' : '');
+  process.env.BASE_PATH ??
+  (NODE_ENV === 'production' ? '/companion.grab.food' : '');
 
 const nextConfig: NextConfig = {
   turbopack: {
@@ -19,7 +20,7 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   reactStrictMode: true,
   poweredByHeader: false,
-  // GitHub Pages project site lives under /fdr/
+  // GitHub Pages project site lives under /companion.grab.food/
   basePath: BASE_PATH,
   assetPrefix: BASE_PATH,
   env: {

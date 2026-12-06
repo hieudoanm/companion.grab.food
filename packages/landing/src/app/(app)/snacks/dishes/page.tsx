@@ -2,7 +2,7 @@ import { DishesTemplate } from '@/components/templates/DishesTemplate';
 import type { Metadata, NextPage } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Snacks | FDR',
+  title: 'Snacks | Grab Food Companion',
   description:
     "Browse and search snacks and desserts across the world's cuisines",
   alternates: { canonical: '/snacks/dishes/' },

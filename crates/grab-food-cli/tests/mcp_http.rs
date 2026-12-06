@@ -1,6 +1,6 @@
-//! Integration tests for the streamable-HTTP transport in `fdr_mcp::mcp_http`.
+//! Integration tests for the streamable-HTTP transport in `grab_food_mcp::mcp_http`.
 
-use fdr_cli::mcp_http::{serve, serve_seq};
+use grab_food_cli::mcp_http::{serve, serve_seq};
 use std::io::{Read, Write};
 use std::net::TcpListener;
 use std::time::Duration;

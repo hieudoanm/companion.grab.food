@@ -59,7 +59,7 @@ jobs:
       - name: Cache cargo
         uses: Swatinem/rust-cache@v2.9.3
       - name: Build release binary
-        run: cargo build --release -p fdr-cli
+        run: cargo build --release -p grab-food-cli
       - name: Rename binaries for release
         shell: bash
         run: |
@@ -70,15 +70,15 @@ jobs:
             windows-latest) suffix=x86_64-pc-windows-msvc ;;
           esac
           if [ "${{ matrix.os }}" = "windows-latest" ]; then
-            mv target/release/fdr.exe "cli-fdr-${suffix}.exe"
+            mv target/release/grab-food.exe "cli-grab-food-${suffix}.exe"
           else
-            mv target/release/fdr "cli-fdr-${suffix}"
+            mv target/release/grab-food "cli-grab-food-${suffix}"
           fi
       - name: Upload CLI binaries
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: cli-fdr-${{ matrix.os }}
-          path: cli-fdr-*
+          name: cli-grab-food-${{ matrix.os }}
+          path: cli-grab-food-*
           if-no-files-found: error
           retention-days: 7
 
@@ -97,7 +97,7 @@ jobs:
         uses: actions/download-artifact@v8.0.2
         with:
           path: dist
-          pattern: cli-fdr-*
+          pattern: cli-grab-food-*
           merge-multiple: true
       - name: Delete existing latest release
         env:
@@ -109,7 +109,7 @@ jobs:
         uses: softprops/action-gh-release@v3.0.5
         with:
           tag_name: latest
-          name: FDR (latest)
+          name: Grab Food Companion (latest)
           body_path: RELEASE.md
           files: dist/*
 
@@ -135,11 +135,11 @@ jobs:
         run: pnpm lint
       - name: Test
         run: pnpm test
-      # The site is served from https://hieudoanm.github.io/fdr, so the static
+      # The site is served from https://hieudoanm.github.io/companion.grab.food, so the static
       # export needs the project base path baked in at build time.
       - name: Build
         env:
-          BASE_PATH: /fdr
+          BASE_PATH: /companion.grab.food
         run: pnpm build
       - name: Disable Jekyll
         run: touch packages/landing/out/.nojekyll
@@ -170,7 +170,7 @@ jobs:
         working-directory: packages/landing
         run: pnpm exec playwright install --with-deps chromium
       - name: Browser tests
-        # playwright.config.ts builds out/ without the /fdr base path and
+        # playwright.config.ts builds out/ without the /companion.grab.food base path and
         # serves it via `pnpm start` before running the specs.
         working-directory: packages/landing
         run: pnpm test:e2e

@@ -35,9 +35,9 @@ pub struct ScheduleEntry {
 }
 
 /// Locate `packages/landing/src/data/json`, walking up from the cwd.
-/// `FDR_DATA_DIR` overrides everything.
+/// `GRAB_FOOD_DATA_DIR` overrides everything.
 pub fn data_dir() -> PathBuf {
-    if let Ok(dir) = env::var("FDR_DATA_DIR") {
+    if let Ok(dir) = env::var("GRAB_FOOD_DATA_DIR") {
         return PathBuf::from(dir);
     }
     let mut dir = env::current_dir().unwrap_or_else(|_| PathBuf::from("."));

@@ -3,7 +3,7 @@ import { listSchedules } from '@/data';
 
 export const dynamic = 'force-static';
 
-const SITE_URL = 'https://hieudoanm.github.io/fdr';
+const SITE_URL = 'https://hieudoanm.github.io/companion.grab.food';
 
 const sitemap = (): MetadataRoute.Sitemap => [
   { url: `${SITE_URL}/`, changeFrequency: 'weekly', priority: 1 },

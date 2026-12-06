@@ -2,7 +2,7 @@ import { WheelTemplate } from '@/components/templates/WheelTemplate';
 import type { Metadata, NextPage } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Wheel of Cuisine | FDR',
+  title: 'Wheel of Cuisine | Grab Food Companion',
   description: 'Spin the wheel to let fate pick a country to eat from',
   alternates: { canonical: '/foods/wheel/' },
 };

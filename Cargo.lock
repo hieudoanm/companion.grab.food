@@ -457,26 +457,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "fdr-cli"
-version = "0.0.1"
-dependencies = [
- "clap",
- "crossterm",
- "ratatui",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "fdr-mcp"
-version = "0.0.1"
-dependencies = [
- "clap",
- "fdr-cli",
- "serde_json",
-]
-
-[[package]]
 name = "filedescriptor"
 version = "0.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -572,6 +552,26 @@ dependencies = [
  "cfg-if",
  "libc",
  "r-efi 6.0.0",
+]
+
+[[package]]
+name = "grab-food-cli"
+version = "0.0.1"
+dependencies = [
+ "clap",
+ "crossterm",
+ "ratatui",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "grab-food-mcp"
+version = "0.0.1"
+dependencies = [
+ "clap",
+ "grab-food-cli",
+ "serde_json",
 ]
 
 [[package]]

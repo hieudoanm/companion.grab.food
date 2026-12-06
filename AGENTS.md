@@ -1,6 +1,6 @@
-# AGENTS.md — fdr
+# AGENTS.md — Grab Food Companion
 
-FDR — "Can't decide what to eat?" A food randomizer that spins a reel of
+Grab Food Companion — "Can't decide what to eat?" A food randomizer that spins a reel of
 dishes across world cuisines. Static Next.js app plus Rust CLI/MCP crates.
 The [README](./README.md) explains what the app is; this file explains how to
 change it. Product requirements live in [`docs/`](./docs/README.md); detailed
@@ -15,7 +15,7 @@ Package-level guidance lives in `packages/landing/AGENTS.md` and each crate's
 - **No backend.** No API, database, or server-side data fetching. Food data is
   bundled at build time.
 - **pnpm + Turborepo workspace.** `packages/landing` (Next.js) plus `crates/`
-  (`fdr-cli`, `fdr-mcp`).
+  (`grab-food-cli`, `grab-food-mcp`).
 - `pnpm typecheck`, `pnpm lint`, and `pnpm test` must pass before a change is
   done. Keep diffs minimal — do not reformat files you did not change.
 
@@ -25,8 +25,8 @@ Package-level guidance lives in `packages/landing/AGENTS.md` and each crate's
 | --------------------------- | ----------------------------------------------------------------------------- |
 | `packages/landing`          | Next.js 16 app: routes `/`, `/foods/*`, `/drinks/*`, `/snacks/*`, `/schedule` |
 | `packages/landing/src/data` | CSV sources (`csv/`) → generated JSON (`json/`) + types                       |
-| `crates/fdr-cli`            | Rust CLI (`fdr` binary) over the static JSON; also `fdr mcp`                  |
-| `crates/fdr-mcp`            | Standalone `fdr-mcp` binary (thin wrapper over `fdr-cli`)                     |
+| `crates/grab-food-cli`      | Rust CLI (`grab-food` binary) over the static JSON; also `grab-food mcp`      |
+| `crates/grab-food-mcp`      | Standalone `grab-food-mcp` binary (thin wrapper over `grab-food-cli`)         |
 | `docs/`                     | Product requirements + `04-architecture.md` / `12-operations.md`              |
 
 ## Commands
@@ -41,16 +41,16 @@ pnpm lint             # turbo run lint (eslint . in landing)
 pnpm typecheck        # turbo run typecheck (tsc --noEmit)
 pnpm test             # turbo run test (Vitest, 80% coverage thresholds)
 pnpm format           # turbo run format (Prettier, writes)
-pnpm --filter @fdr/landing test:e2e   # Playwright
+pnpm --filter @companion.grab.food/landing test:e2e   # Playwright
 node packages/landing/scripts/csv-to-json.mjs  # regenerate JSON from CSV
 
-cargo build --workspace                # build fdr + fdr-mcp
+cargo build --workspace                # build grab-food + grab-food-mcp
 cargo test --workspace                 # Rust tests
 cargo clippy --workspace --all-targets -- -D warnings
 cargo fmt --all -- --check
-./target/debug/fdr --help              # countries/foods/drinks/snacks/pick/schedules/schedule/stats/mcp/tui
-./target/debug/fdr mcp                 # MCP server over stdio
-./target/debug/fdr-mcp --help          # standalone: stdio, or --http <addr> [--token]
+./target/debug/grab-food --help              # countries/foods/drinks/snacks/pick/schedules/schedule/stats/mcp/tui
+./target/debug/grab-food mcp                 # MCP server over stdio
+./target/debug/grab-food-mcp --help          # standalone: stdio, or --http <addr> [--token]
 ```
 
 ## Conventions
@@ -60,8 +60,8 @@ cargo fmt --all -- --check
   components are `FC`, pages are `NextPage`; `@/*` → `src/*`.
 - CSV is the source of truth: edit `src/data/csv/*.csv`, regenerate
   `src/data/json/` with `scripts/csv-to-json.mjs`; never hand-edit JSON.
-- DaisyUI themes `fdr-light`/`fdr-dark` (dark default) via `data-theme`; Tailwind utilities only.
-- The site is live at <https://hieudoanm.github.io/fdr> — `BASE_PATH=/fdr`
+- DaisyUI themes `grab-food-light`/`grab-food-dark` (dark default) via `data-theme`; Tailwind utilities only.
+- The site is live at <https://hieudoanm.github.io/companion.grab.food> — `BASE_PATH=/companion.grab.food`
   is required in production builds.
 - Full details: stack table, workspace layout, data shapes, testing rules,
   CI pipeline and gotchas → `docs/04-architecture.md`, `docs/12-operations.md`.

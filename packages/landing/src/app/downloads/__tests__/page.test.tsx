@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import Downloads, { metadata } from '../page';
 
 const html = renderToStaticMarkup(<Downloads />);
-const RELEASES = 'https://github.com/hieudoanm/fdr/releases/latest/download';
+const RELEASES =
+  'https://github.com/hieudoanm/companion.grab.food/releases/latest/download';
 
 describe('downloads page', () => {
   it('exports downloads metadata', () => {
@@ -12,7 +13,9 @@ describe('downloads page', () => {
   });
 
   it('renders the intro with a link to the latest release', () => {
-    expect(html).toContain('https://github.com/hieudoanm/fdr/releases/latest');
+    expect(html).toContain(
+      'https://github.com/hieudoanm/companion.grab.food/releases/latest'
+    );
     expect(html).toContain('latest release');
   });
 
@@ -28,9 +31,13 @@ describe('downloads page', () => {
   });
 
   it('links every release asset', () => {
-    expect(html).toContain(`${RELEASES}/cli-fdr-aarch64-apple-darwin`);
-    expect(html).toContain(`${RELEASES}/cli-fdr-x86_64-apple-darwin`);
-    expect(html).toContain(`${RELEASES}/cli-fdr-x86_64-pc-windows-msvc.exe`);
-    expect(html).toContain(`${RELEASES}/cli-fdr-x86_64-unknown-linux-gnu`);
+    expect(html).toContain(`${RELEASES}/cli-grab-food-aarch64-apple-darwin`);
+    expect(html).toContain(`${RELEASES}/cli-grab-food-x86_64-apple-darwin`);
+    expect(html).toContain(
+      `${RELEASES}/cli-grab-food-x86_64-pc-windows-msvc.exe`
+    );
+    expect(html).toContain(
+      `${RELEASES}/cli-grab-food-x86_64-unknown-linux-gnu`
+    );
   });
 });

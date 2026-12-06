@@ -101,4 +101,17 @@ describe('CuisineList', () => {
     expect(screen.getAllByTestId('cuisine-row')).toHaveLength(1);
     expect(screen.getByText('Apple Pie')).toBeInTheDocument();
   });
+
+  it('links each dish to a GrabFood search for its label', async () => {
+    const user = userEvent.setup();
+    render(<CuisineList />);
+    await user.type(screen.getByTestId('cuisine-search'), 'sushi');
+    const [row] = screen.getAllByTestId('cuisine-row');
+    const link = within(row).getByTestId('grab-food-link');
+    expect(link).toHaveAttribute(
+      'href',
+      'https://food.grab.com/restaurants?search=Sushi'
+    );
+    expect(link).toHaveAccessibleName('Search Sushi on GrabFood');
+  });
 });

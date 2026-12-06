@@ -3,24 +3,24 @@
 
 @plugin 'daisyui' {
   themes:
-    fdr-dark --default,
-    fdr-light;
+    grab-food-dark --default,
+    grab-food-light;
 }
 
 @plugin 'daisyui/theme' {
-  name: 'fdr-light';
+  name: 'grab-food-light';
   default: false;
   color-scheme: 'light';
   --color-base-100: oklch(97.3% 0.003 264.5);
   --color-base-200: oklch(95.2% 0.006 264.5);
   --color-base-300: oklch(92.7% 0.009 258.3);
   --color-base-content: oklch(26% 0.016 264.2);
-  --color-primary: oklch(55.2% 0.17 18.9);
+  --color-primary: oklch(51.9% 0.104 157.1);
   --color-primary-content: oklch(100% 0 0);
-  --color-secondary: oklch(51.5% 0.154 295.1);
+  --color-secondary: oklch(44.4% 0.088 156.5);
   --color-secondary-content: oklch(100% 0 0);
-  --color-accent: oklch(51.9% 0.104 157.1);
-  --color-accent-content: oklch(100% 0 0);
+  --color-accent: oklch(93.5% 0.025 160.6);
+  --color-accent-content: oklch(26% 0.016 264.2);
   --color-neutral: oklch(26% 0.016 264.2);
   --color-neutral-content: oklch(97.3% 0.003 264.5);
   --color-info: oklch(51.7% 0.133 253.9);
@@ -49,7 +49,7 @@
 }
 
 @plugin 'daisyui/theme' {
-  name: 'fdr-dark';
+  name: 'grab-food-dark';
   default: true;
   prefersdark: true;
   color-scheme: 'dark';
@@ -57,11 +57,11 @@
   --color-base-200: oklch(25.7% 0.016 269.1);
   --color-base-300: oklch(29.7% 0.019 268);
   --color-base-content: oklch(93.1% 0.007 268.5);
-  --color-primary: oklch(69.2% 0.164 17.8);
+  --color-primary: oklch(77% 0.107 158.1);
   --color-primary-content: oklch(21.8% 0.012 270.8);
-  --color-secondary: oklch(72.1% 0.144 295);
+  --color-secondary: oklch(67.5% 0.108 158);
   --color-secondary-content: oklch(21.8% 0.012 270.8);
-  --color-accent: oklch(77% 0.107 158.1);
+  --color-accent: oklch(84.9% 0.093 156.8);
   --color-accent-content: oklch(21.8% 0.012 270.8);
   --color-neutral: oklch(29.7% 0.019 268);
   --color-neutral-content: oklch(93.1% 0.007 268.5);
@@ -91,8 +91,8 @@
 }
 
 /* theme toggle icons: moon shows in light mode, sun in dark mode */
-[data-theme='fdr-dark'] .theme-icon-moon,
-[data-theme='fdr-light'] .theme-icon-sun {
+[data-theme='grab-food-dark'] .theme-icon-moon,
+[data-theme='grab-food-light'] .theme-icon-sun {
   display: none;
 }
 
