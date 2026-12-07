@@ -52,3 +52,6 @@ test-results
 target/
 .tracers-cache/
 .tracers/cache/
+
+# tracers
+.tracers/cache/
