@@ -6,11 +6,14 @@ the `grab-food-mcp` server.
 
 ### Download
 
-| Platform            | Assets                                 |
-| ------------------- | -------------------------------------- |
-| Linux x86_64        | `grab-food-x86_64-unknown-linux-gnu`   |
-| macOS Apple Silicon | `grab-food-aarch64-apple-darwin`       |
-| Windows x86_64      | `grab-food-x86_64-pc-windows-msvc.exe` |
+| Platform            | Assets                                      |
+| ------------------- | ------------------------------------------- |
+| Linux x86_64        | `cli-grab-food-x86_64-unknown-linux-gnu`    |
+| Linux ARM64         | `cli-grab-food-aarch64-unknown-linux-gnu`   |
+| macOS Apple Silicon | `cli-grab-food-aarch64-apple-darwin`        |
+| macOS Intel         | `cli-grab-food-x86_64-apple-darwin`         |
+| Windows x86_64      | `cli-grab-food-x86_64-pc-windows-msvc.exe`  |
+| Windows ARM64       | `cli-grab-food-aarch64-pc-windows-msvc.exe` |
 
 ### Quick start
 

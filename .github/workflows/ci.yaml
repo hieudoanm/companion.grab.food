@@ -47,10 +47,12 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          - ubuntu-latest
           - macos-latest
-          - macos-15-intel
+          - macos-26-intel
+          - ubuntu-latest
+          - ubuntu-26.04-arm
           - windows-latest
+          - windows-11-arm
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -65,15 +67,18 @@ jobs:
         run: |
           case "${{ matrix.os }}" in
             ubuntu-latest) suffix=x86_64-unknown-linux-gnu ;;
+            ubuntu-26.04-arm) suffix=aarch64-unknown-linux-gnu ;;
             macos-latest) suffix=aarch64-apple-darwin ;;
-            macos-15-intel) suffix=x86_64-apple-darwin ;;
+            macos-26-intel) suffix=x86_64-apple-darwin ;;
             windows-latest) suffix=x86_64-pc-windows-msvc ;;
+            windows-11-arm) suffix=aarch64-pc-windows-msvc ;;
           esac
-          if [ "${{ matrix.os }}" = "windows-latest" ]; then
-            mv target/release/grab-food.exe "cli-grab-food-${suffix}.exe"
-          else
-            mv target/release/grab-food "cli-grab-food-${suffix}"
-          fi
+          case "${{ matrix.os }}" in
+            windows-*)
+              mv target/release/grab-food.exe "cli-grab-food-${suffix}.exe" ;;
+            *)
+              mv target/release/grab-food "cli-grab-food-${suffix}" ;;
+          esac
       - name: Upload CLI binaries
         uses: actions/upload-artifact@v7.0.2
         with:
