@@ -6,7 +6,7 @@ import { ServiceWorker } from '@/components/atoms/ServiceWorker';
 import Navbar from '@/components/molecules/Navbar';
 import { OfflineBadge } from '@/components/atoms/OfflineBadge';
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('grab-food-theme');if(!t){t='grab-food-dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('grab-food-theme');if(!t){t='grab-food-light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
 
 export const metadata: Metadata = {
   title: 'Grab Food Companion',
@@ -129,7 +129,7 @@ const JSON_LD = {
 };
 
 const RootLayout: FC<{ children: ReactNode }> = ({ children }) => (
-  <html lang="en" data-theme="grab-food-dark" className={inter.className}>
+  <html lang="en" data-theme="grab-food-light" className={inter.className}>
     <body className="bg-base-100 text-base-content h-screen overflow-y-auto">
       <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       <script
