@@ -10,14 +10,14 @@ export const FULL_TURNS = 5;
 export const SETTLE_MS = 4000;
 
 const COLORS = [
-  '#f87171',
-  '#fb923c',
-  '#fbbf24',
-  '#34d399',
-  '#60a5fa',
-  '#a78bfa',
-  '#f472b6',
-  '#22d3ee',
+  '#f5f5f5',
+  '#d4d4d4',
+  '#a3a3a3',
+  '#737373',
+  '#525252',
+  '#404040',
+  '#262626',
+  '#171717',
 ];
 
 const WHEEL_SIZE = 320;
@@ -113,7 +113,7 @@ export const CuisineWheel: FC<CuisineWheelProps> = ({
         </div>
         <div
           data-testid="cuisine-wheel"
-          className="ring-base-content/20 rounded-full shadow-2xl ring-4 shadow-black/40"
+          className="ring-base-content/20 rounded-full shadow-lg ring-4"
           style={{
             width: '100%',
             height: '100%',

@@ -40,7 +40,7 @@ GitHub Pages at `https://hieudoanm.github.io/companion.grab.food`.
   in `<feature>/testing/`, not in `__tests__/`.
 - Pages are thin: they compose templates (`HomeTemplate`) and feature
   components. Path alias `@/*` → `./src/*`.
-- DaisyUI themes `grab-food-light` / `grab-food-dark` (dark default) in
+- DaisyUI themes `grab-food-light` / `grab-food-dark` (light default) in
   `src/styles/globals.css`, applied via `data-theme` on `<html>`.
 - **Data:** CSV is canonical — edit `src/data/csv/*.csv`, regenerate JSON with
   `node scripts/csv-to-json.mjs` (`pnpm foods:convert`); never hand-edit

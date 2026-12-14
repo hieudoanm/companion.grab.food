@@ -60,7 +60,7 @@ cargo fmt --all -- --check
   components are `FC`, pages are `NextPage`; `@/*` → `src/*`.
 - CSV is the source of truth: edit `src/data/csv/*.csv`, regenerate
   `src/data/json/` with `scripts/csv-to-json.mjs`; never hand-edit JSON.
-- DaisyUI themes `grab-food-light`/`grab-food-dark` (dark default) via `data-theme`; Tailwind utilities only.
+- DaisyUI themes `grab-food-light`/`grab-food-dark` (light default) via `data-theme`; Tailwind utilities only.
 - The site is live at <https://hieudoanm.github.io/companion.grab.food> — `BASE_PATH=/companion.grab.food`
   is required in production builds.
 - Full details: stack table, workspace layout, data shapes, testing rules,
