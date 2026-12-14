@@ -25,7 +25,7 @@ describe('RootLayout', () => {
     );
     expect(document.documentElement).toHaveAttribute(
       'data-theme',
-      'grab-food-dark'
+      'grab-food-light'
     );
   });
 });
