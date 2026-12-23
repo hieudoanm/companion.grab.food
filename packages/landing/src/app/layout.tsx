@@ -76,35 +76,7 @@ const inter = Inter({ subsets: ['latin'] });
 const GITHUB_URL = 'https://github.com/hieudoanm/companion.grab.food';
 const LOGO = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/logo.svg`;
 
-const TOOL_ITEMS = (base: string) => [
-  { href: `${base}/wheel/`, label: 'Wheel' },
-  { href: `${base}/randomizer/`, label: 'Randomizer' },
-  { href: `${base}/dishes/`, label: 'Dishes' },
-];
-
 const NAV_LINKS = [{ label: 'Downloads', href: '/downloads/' }];
-
-const NAV_GROUPS = [
-  { label: 'Foods', items: TOOL_ITEMS('/foods') },
-  { label: 'Drinks', items: TOOL_ITEMS('/drinks') },
-  {
-    label: 'Snacks',
-    items: [
-      { href: '/snacks/wheel/', label: 'Wheel' },
-      { href: '/snacks/randomizer/', label: 'Randomizer' },
-      { href: '/snacks/dishes/', label: 'Snacks' },
-    ],
-  },
-  {
-    label: 'Schedules',
-    items: [
-      { href: '/schedule/', label: 'Overview' },
-      { href: '/schedule/sheldon/', label: "Sheldon's Schedule" },
-      { href: '/schedule/vietnam/', label: 'Vietnam' },
-      { href: '/schedule/united-kingdom/', label: 'United Kingdom' },
-    ],
-  },
-];
 
 const JSON_LD = {
   '@context': 'https://schema.org',
@@ -116,12 +88,13 @@ const JSON_LD = {
       description: 'Spin the reel and let fate pick your next meal',
     },
     {
-      '@type': 'WebApplication',
+      '@type': 'MobileApplication',
       name: 'Grab Food Companion',
+      operatingSystem: 'Android, iOS',
       applicationCategory: 'LifestyleApplication',
       description:
         'Spin the reel and let fate pick your next meal, with a weekly schedule and a reusable dish list.',
-      url: 'https://hieudoanm.github.io/companion.grab.food/',
+      url: 'https://hieudoanm.github.io/companion.grab.food/downloads/',
       codeRepository: 'https://github.com/hieudoanm/companion.grab.food',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     },
@@ -140,7 +113,6 @@ const RootLayout: FC<{ children: ReactNode }> = ({ children }) => (
         name="Grab Food Companion"
         logoSrc={LOGO}
         links={NAV_LINKS}
-        groups={NAV_GROUPS}
         githubUrl={GITHUB_URL}
       />
       {children}

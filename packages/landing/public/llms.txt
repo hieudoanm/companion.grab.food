@@ -1,24 +1,18 @@
 # Grab Food Companion
 
-> Spin the reel and let fate pick your next meal — a food randomizer with a
-> weekly schedule and a reusable dish list, across world cuisines.
+> Can't decide what to eat? Grab Food Companion is a mobile food randomizer
+> with cuisine wheels, dish pickers, searchable meal lists, and weekly dining
+> schedules across world cuisines.
 
-Grab Food Companion is a static Next.js app: 360 dishes, 60 drinks, 60 snacks, 12 cuisines,
-and meal schedules. A Rust CLI (`grab-food`) and MCP server expose the same data.
+The interactive app lives in the Tauri mobile package. This static landing site
+provides the marketing overview and download links. The dataset contains 360
+dishes, 60 drinks, 60 snacks, 12 cuisines, and meal schedules. A Rust CLI
+(`grab-food`) and MCP server expose the same data.
 
 ## Pages
 
 - [Home](https://hieudoanm.github.io/companion.grab.food/)
-- [Foods wheel](https://hieudoanm.github.io/companion.grab.food/foods/wheel/)
-- [Foods randomizer](https://hieudoanm.github.io/companion.grab.food/foods/randomizer/)
-- [Foods dishes](https://hieudoanm.github.io/companion.grab.food/foods/dishes/)
-- [Drinks wheel](https://hieudoanm.github.io/companion.grab.food/drinks/wheel/)
-- [Drinks randomizer](https://hieudoanm.github.io/companion.grab.food/drinks/randomizer/)
-- [Drinks dishes](https://hieudoanm.github.io/companion.grab.food/drinks/dishes/)
-- [Snacks wheel](https://hieudoanm.github.io/companion.grab.food/snacks/wheel/)
-- [Snacks randomizer](https://hieudoanm.github.io/companion.grab.food/snacks/randomizer/)
-- [Snacks dishes](https://hieudoanm.github.io/companion.grab.food/snacks/dishes/)
-- [Schedule](https://hieudoanm.github.io/companion.grab.food/schedule/)
+- [Downloads](https://hieudoanm.github.io/companion.grab.food/downloads/)
 
 ## Source
 

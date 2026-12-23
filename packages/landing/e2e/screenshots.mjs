@@ -45,8 +45,7 @@ const BASE_PATH = '/companion.grab.food';
 
 const PAGES = [
   { path: '/', name: 'home' },
-  { path: '/schedule', name: 'schedule' },
-  { path: '/foods/wheel', name: 'foods-wheel' },
+  { path: '/downloads', name: 'downloads' },
 ];
 
 const VIEWPORT = { width: 1600, height: 900 }; // 16:9

@@ -1,26 +1,38 @@
-# Grab Food Companion
+# Grab Food Companion landing site
 
-> Can't decide what to eat? Spin the reel and let fate pick your next meal.
+Marketing and downloads site for Grab Food Companion, built with Next.js,
+Tailwind CSS, and DaisyUI and exported statically to GitHub Pages.
 
-A food randomizer built with Next.js, Tailwind CSS, DaisyUI.
+The interactive food, drink, snack, and schedule app lives in
+`packages/apps/mobile/tauri`. This package intentionally serves only:
 
-## Features
+- `/` — marketing overview and download call-to-action
+- `/downloads/` — Android/iOS app artifacts and CLI binaries
 
-- Slot-machine reel of 32 dishes across six cuisines (Italy 🇮🇹, Korea 🇰🇷, Japan
-  🇯🇵, Thailand 🇹🇭, Vietnam 🇻🇳, Mexico 🇲🇽)
-- Cuisine picker with search, filter chips and expandable groups
-- Spin with a button or Space / Enter; landed dishes link to Google search
-- Light `grab-food` / dark `grab-food-dark` themes with persisted preference
-- Weekly food schedules (Sheldon, Vietnam, United Kingdom)
+## Data
+
+`src/data/` remains the canonical food-data copy because the marketing page
+reports dataset statistics and the Rust CLI consumes `src/data/json/`. CSV is
+the source of truth. After editing CSV:
+
+```bash
+node packages/landing/scripts/csv-to-json.mjs
+cp -R packages/landing/src/data/. packages/apps/mobile/tauri/src/data/
+```
+
+Run both commands from the repository root. Never hand-edit generated JSON.
 
 ## Development
 
 ```bash
 pnpm install
-pnpm run dev        # web dev server on :3000
+pnpm run dev        # dev server on :3000
 pnpm run test       # unit tests with coverage thresholds (80%)
-pnpm run lint       # eslint + prettier
+pnpm run lint       # eslint
 pnpm run build      # static export to out/
+pnpm run test:e2e   # Playwright against the static export
 ```
 
-See [docs/](./docs/) for architecture, features and packaging notes.
+Production builds require `BASE_PATH=/companion.grab.food` for GitHub Pages. See
+the root [`README.md`](../../README.md) and [`AGENTS.md`](./AGENTS.md) for
+workspace architecture and validation.

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type { FC } from 'react';
 
 import {
+  PiAndroidLogo,
   PiAppleLogo,
   PiBrain,
   PiLinuxLogo,
@@ -14,13 +15,38 @@ import type { DownloadCell } from '@/components/templates/DownloadsTemplate';
 export const metadata: Metadata = {
   title: 'Downloads',
   description:
-    'Download the grab-food CLI for macOS, Windows, and Linux from the latest GitHub release.',
+    'Download the Grab Food Companion mobile app and grab-food CLI from the latest GitHub release.',
   alternates: { canonical: '/downloads/' },
 };
 
 const GITHUB = 'https://github.com/hieudoanm/companion.grab.food';
 const RELEASES = `${GITHUB}/releases/latest/download`;
 const RELEASE_PAGE = `${GITHUB}/releases/latest`;
+
+const MOBILE: DownloadCell[] = [
+  {
+    name: 'Android',
+    icon: PiAndroidLogo,
+    desc: 'Debug APK built by CI; suitable for sideloading.',
+    assets: [
+      {
+        label: 'APK',
+        href: `${RELEASES}/grab-food-companion-android.apk`,
+      },
+    ],
+  },
+  {
+    name: 'iOS',
+    icon: PiAppleLogo,
+    desc: 'Unsigned xcarchive; requires Apple signing before installation.',
+    assets: [
+      {
+        label: 'xcarchive',
+        href: `${RELEASES}/grab-food-companion-ios.xcarchive.zip`,
+      },
+    ],
+  },
+];
 
 const CLI: DownloadCell[] = [
   {
@@ -45,7 +71,7 @@ const CLI: DownloadCell[] = [
   {
     name: 'Linux',
     icon: PiLinuxLogo,
-    desc: 'x86_64 GNU/Linux distributions.',
+    desc: 'x86_64 and ARM64 GNU/Linux distributions.',
     assets: [
       {
         label: 'x86_64',
@@ -60,7 +86,7 @@ const CLI: DownloadCell[] = [
   {
     name: 'Windows',
     icon: PiWindowsLogo,
-    desc: 'Windows 10/11, x86_64.',
+    desc: 'Windows 10/11, x86_64 and ARM64.',
     assets: [
       {
         label: '.exe',
@@ -78,10 +104,11 @@ const MODELS: DownloadCell[] = [];
 
 const Downloads: FC = () => (
   <DownloadsTemplate
-    title="Download grab-food"
-    tagline="The grab-food command-line tool as prebuilt binaries."
+    title="Download Grab Food Companion"
+    tagline="Mobile app artifacts and the grab-food command-line tool."
     releaseUrl={RELEASE_PAGE}
     sections={[
+      { icon: PiAndroidLogo, title: 'Mobile', cells: MOBILE },
       { icon: PiTerminal, title: 'CLI', cells: CLI, dropdown: true },
       ...(MODELS.length > 0
         ? [{ icon: PiBrain, title: 'Models', cells: MODELS }]

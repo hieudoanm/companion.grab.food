@@ -1,12 +1,18 @@
 ## Grab Food Companion — latest build
 
-CLI for the Grab Food Companion food & drink dataset: query dishes, drinks, snacks, and
-weekly meal schedules from the terminal, plus MCP client configuration for
-the `grab-food-mcp` server.
+Mobile app artifacts and the `grab-food` command-line tool for the Grab Food
+Companion food, drink, snack, and meal-schedule dataset.
 
-### Download
+### Mobile app
 
-| Platform            | Assets                                      |
+| Platform | Asset                                   | Notes                                                          |
+| -------- | --------------------------------------- | -------------------------------------------------------------- |
+| Android  | `grab-food-companion-android.apk`       | Debug APK built by CI; suitable for sideloading                |
+| iOS      | `grab-food-companion-ios.xcarchive.zip` | Unsigned xcarchive; requires Apple signing before installation |
+
+### CLI downloads
+
+| Platform            | Asset                                       |
 | ------------------- | ------------------------------------------- |
 | Linux x86_64        | `cli-grab-food-x86_64-unknown-linux-gnu`    |
 | Linux ARM64         | `cli-grab-food-aarch64-unknown-linux-gnu`   |
@@ -15,17 +21,18 @@ the `grab-food-mcp` server.
 | Windows x86_64      | `cli-grab-food-x86_64-pc-windows-msvc.exe`  |
 | Windows ARM64       | `cli-grab-food-aarch64-pc-windows-msvc.exe` |
 
-### Quick start
+### CLI quick start
 
 ```sh
-grab-food stats                  # dataset overview
-grab-food pick any --country japanese
-grab-food schedule vietnam --week 1
-grab-food tui                    # interactive terminal UI
-grab-food mcp                    # print MCP client config for grab-food-mcp
-grab-food mcp --http 127.0.0.1:8080   # streamable HTTP config variant
+grab-food stats                         # dataset overview
+grab-food pick any --country japanese   # random meal pick
+grab-food schedule vietnam --week 1     # schedule entries
+grab-food tui                           # interactive terminal UI
+grab-food mcp                           # MCP server over stdio
+grab-food mcp --http 127.0.0.1:8080     # MCP server over streamable HTTP
 ```
 
-Data is read from `packages/landing/src/data/json/` (set `Grab Food Companion_DATA_DIR` to
-override). See the [README](https://github.com/hieudoanm/companion.grab.food#readme) for the
-full command reference.
+CLI data is read from `packages/landing/src/data/json/`; set
+`GRAB_FOOD_DATA_DIR` to override the data location. See the
+[README](https://github.com/hieudoanm/companion.grab.food#readme) for the full
+command reference.

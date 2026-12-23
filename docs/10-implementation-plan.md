@@ -1,6 +1,6 @@
 # Roadmap
 
-> Phased roadmap. Shipped items live in `docs/FEATURES.md`.
+> Phased roadmap for the companion app.
 
 ## Phase 1 — Foundation (shipped)
 
@@ -11,18 +11,18 @@
 
 ## Phase 2 — Core tools (shipped)
 
-- [x] Food Randomizer: spinning reel, 32 dishes across six cuisines, cuisine
-      picker with search and filters, keyboard spin, how-to modal
+- [x] Food, drink, and snack randomizers across 12 cuisines, cuisine picker with
+      search and filters, keyboard spin, and dish browsers
 
 ## Phase 3 — Meal experience
 
 - [ ] Dish detail cards with descriptions, region and spice level
 - [ ] Spin history and "wheel of leftovers" from recent picks
 - [ ] Dietary filters (vegetarian, halal, gluten-free)
-- [ ] More cuisines: Indian, Chinese, Greek, Lebanese
+- [ ] More cuisines: Greek, Lebanese, French, Spanish
 
 ## Phase 4 — Platform
 
 - [ ] Mobile stores distribution (Play Store / App Store)
-- [ ] Offline support with PWA
+- [x] Offline support with service-worker precaching
 - [ ] Additional food-drink tools (drink pairer, grocery list roulette)

@@ -60,4 +60,18 @@ describe('Navbar', () => {
       '/schedule/vietnam'
     );
   });
+  it('renders external flat links', () => {
+    render(
+      <Navbar
+        {...PROPS}
+        groups={[]}
+        links={[{ label: 'GitHub', href: 'https://github.com/example/repo' }]}
+      />
+    );
+
+    expect(screen.getAllByRole('link', { name: 'GitHub' })[0]).toHaveAttribute(
+      'href',
+      'https://github.com/example/repo'
+    );
+  });
 });

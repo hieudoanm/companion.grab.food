@@ -20,6 +20,7 @@ describe('downloads page', () => {
   });
 
   it('renders the expected sections', () => {
+    expect(html).toContain('Mobile</h2>');
     expect(html).toContain('CLI</h2>');
   });
 
@@ -31,6 +32,8 @@ describe('downloads page', () => {
   });
 
   it('links every release asset', () => {
+    expect(html).toContain(`${RELEASES}/grab-food-companion-android.apk`);
+    expect(html).toContain(`${RELEASES}/grab-food-companion-ios.xcarchive.zip`);
     expect(html).toContain(`${RELEASES}/cli-grab-food-aarch64-apple-darwin`);
     expect(html).toContain(`${RELEASES}/cli-grab-food-x86_64-apple-darwin`);
     expect(html).toContain(

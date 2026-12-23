@@ -20,17 +20,10 @@ const manifest = (): MetadataRoute.Manifest => ({
   categories: ['food and drink'],
   shortcuts: [
     {
-      name: 'Spin the wheel',
-      short_name: 'Wheel',
-      description: 'Pick a cuisine at random',
-      url: './foods/wheel/',
-      icons: [{ src: 'icons/icon-192x192.png', sizes: '192x192' }],
-    },
-    {
-      name: 'Food randomizer',
-      short_name: 'Randomizer',
-      description: 'Spin the reel to pick a dish',
-      url: './foods/randomizer/',
+      name: 'Download the app',
+      short_name: 'Downloads',
+      description: 'Download Grab Food Companion',
+      url: './downloads/',
       icons: [{ src: 'icons/icon-192x192.png', sizes: '192x192' }],
     },
   ],

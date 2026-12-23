@@ -1,9 +1,12 @@
 import { defineConfig, devices } from '@playwright/test';
 
 // The e2e suite runs against the exported site served at the root, so the
-// build must not use the production /companion.grab.food base path. The webServer command
-// below builds `out/` and inherits this env.
+// build must not use the production /companion.grab.food base path. The webServer
+// command below builds `out/` and inherits this env.
 process.env.BASE_PATH = '';
+
+const PORT = 3200;
+const BASE_URL = `http://localhost:${PORT}`;
 
 export default defineConfig({
   testDir: './e2e',
@@ -13,7 +16,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: 'html',
   use: {
-    baseURL: 'http://localhost:3000',
+    baseURL: BASE_URL,
     trace: 'on-first-retry',
   },
   projects: [
@@ -22,12 +25,12 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
   ],
-  // The webServer builds `out/` first (with BASE_PATH='' set above, so the
-  // static export has no /companion.grab.food prefix and `serve` can host it at the root).
+  // Build `out/` without the production base path, then serve it at the root on
+  // an isolated port so local dev servers are never reused or killed.
   webServer: {
-    command: 'pnpm build && pnpm start',
-    url: 'http://localhost:3000',
-    reuseExistingServer: !process.env.CI,
+    command: `pnpm build && pnpm exec serve out -l ${PORT}`,
+    url: BASE_URL,
+    reuseExistingServer: false,
     timeout: 180_000,
   },
 });

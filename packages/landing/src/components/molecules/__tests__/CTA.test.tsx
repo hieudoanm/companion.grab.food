@@ -31,4 +31,22 @@ describe('CTA', () => {
       'https://github.com/hieudoanm/companion.grab.food'
     );
   });
+
+  it('renders an anchor action without a secondary action', () => {
+    render(
+      <CTA
+        title="Title"
+        description="Description"
+        primary={{ label: 'Features', href: '#features' }}
+      />
+    );
+
+    expect(screen.getByRole('link', { name: 'Features' })).toHaveAttribute(
+      'href',
+      '#features'
+    );
+    expect(
+      screen.queryByRole('link', { name: 'Star on GitHub' })
+    ).not.toBeInTheDocument();
+  });
 });

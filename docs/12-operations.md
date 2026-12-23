@@ -1,108 +1,128 @@
-# Contributing
+# Operations
 
 ## Setup
 
-pnpm install # repo root pnpm dev --filter=@hieudoanm.github.io/companion.grab.food # dev
-server on :3000
+Requirements: Node 26.15.1 (`.nvmrc`) and pnpm 12.30.1.
+
+```bash
+pnpm install
+pnpm dev          # landing on :3000, mobile app on :3100
+```
 
 ## Commands
 
-| Command                               | Purpose                                   |
-| ------------------------------------- | ----------------------------------------- |
-| `pnpm dev`                            | Next.js dev server (Turbopack)            |
-| `pnpm build`                          | Static export to `out/`                   |
-| `pnpm test`                           | Jest unit tests (80% coverage thresholds) |
-| `pnpm lint`                           | ESLint with auto-fix                      |
-| `pnpm format`                         | Prettier                                  |
-| `pnpm tauri dev` / `pnpm tauri build` | Desktop shell                             |
+Run from the repository root unless noted.
 
-## Coding Conventions
+| Command                                                 | Purpose                                             |
+| ------------------------------------------------------- | --------------------------------------------------- |
+| `pnpm dev`                                              | Next.js dev servers through Turborepo               |
+| `pnpm build`                                            | Static exports in both packages' `out/` directories |
+| `pnpm test`                                             | Vitest unit tests with coverage gates               |
+| `pnpm lint`                                             | ESLint                                              |
+| `pnpm typecheck`                                        | TypeScript without emitting                         |
+| `pnpm format`                                           | Prettier, writing changes                           |
+| `pnpm --filter @companion.grab.food/landing test:e2e`   | Landing Playwright suite                            |
+| `pnpm --filter @companion.grab.food/mobile test:e2e`    | Mobile app Playwright suite                         |
+| `pnpm --filter @companion.grab.food/mobile tauri:dev`   | Tauri desktop shell                                 |
+| `pnpm --filter @companion.grab.food/mobile tauri:build` | Tauri desktop bundles                               |
 
-- Arrow functions, `FC` type for components, `@/*` aliases
-- DaisyUI component classes over bespoke CSS; theme tokens (`primary`,
-  `secondary`, ...) from `themes.css`, no hardcoded colors
-- Features are self-contained folders: pure logic in `utils.ts` (no React), UI
-  in `index.tsx`. Pages never import feature internals besides the default
-  export.
-- Explicit types at boundaries; prefer interfaces for object shapes
-- No comments unless explaining a non-obvious invariant
+Rust validation:
 
-## Testing Conventions
+```bash
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+
+(cd packages/apps/mobile/tauri/src-tauri &&
+  cargo fmt --all -- --check &&
+  cargo clippy --all-targets -- -D warnings &&
+  cargo test)
+```
+
+## Coding conventions
+
+- Pages are thin and compose templates/organisms. Use the atomic
+  `atoms`/`molecules`/`organisms`/`templates` split; organisms are single files.
+- Components are `FC`, pages are `NextPage`, and `@/*` maps to each package's
+  `src/*`. Add `'use client'` only where hooks, browser APIs, or event handlers
+  require it.
+- DaisyUI component classes and theme tokens (`primary`, `secondary`, ...) are
+  preferred over bespoke CSS. Tailwind utilities are fine; avoid hardcoded
+  colors.
+- Keep exported static data typed at boundaries. Do not add backend/API
+  behavior; both Next.js packages are static exports.
+- No comments unless explaining a non-obvious invariant.
+
+## Testing conventions
 
 - Break tests into small per-file suites: one `*.test.ts` / `*.test.tsx` per
-  unit (component, page, hook, util, provider), colocated in a `__tests__/`
-  directory — never merge multiple units into one file.
-- App pages are tested under `src/app/__tests__/` with a `*.test.tsx` matching
-  each page (`page.test.tsx`, `error.test.tsx`, `not-found.test.tsx`); pages in
-  route groups (`(app)`, `(info)`) colocate `__tests__/page.test.tsx` in the
-  same folder.
-- Jest treats every file inside `__tests__/` as a suite: keep shared fixtures in
-  `<feature>/testing/`, not in `__tests__/`.
-- Name tests as behaviour specs; pure utils get exhaustive edge-case tests;
-  component tests assert user-visible output via Testing Library queries.
-- Keep global coverage >= 80% — enforced by `jest.config.ts`
-
-## Docs
-
-Update `docs/FEATURES.md` when shipping features.
-
----
-
-## Testing
-
-- **Vitest** runs in jsdom with coverage thresholds at 80%. Tests live in
-  `__tests__/` next to the code they cover; shared fixtures go in
-  `__fixtures__/` or `testing/`, never inside `__tests__/`.
-- **Organism tests** live in
+  unit, colocated in a `__tests__/` directory.
+- Vitest treats every file inside `__tests__/` as a suite. Keep shared fixtures
+  in `__fixtures__/` or `testing/`, never inside `__tests__/`.
+- App pages are tested near their page modules; organism tests live in
   `src/components/organisms/__tests__/<Name>.test.tsx` and import from
   `../<Name>`.
-- **Test names describe behaviour**, e.g. `renders the theme toggle`.
-- **Playwright** specs in `e2e/` target the exported site. They run in CI
-  (`landing-e2e` job) and locally with
-  `pnpm --filter @companion.grab.food/landing test:e2e`.
-- **Coverage is a gate.** A new branch or component needs a test that exercises
-  it.
+- Name tests as behavior specs. Component tests assert user-visible output via
+  Testing Library queries.
+- Coverage is a gate at 80% or higher, configured in each `vitest.config.ts`.
+- Playwright specs in each package's `e2e/` target its exported app. Landing
+  specs cover `/` and `/downloads/`; mobile specs cover `/`, `/foods/*`,
+  `/drinks/*`, `/snacks/*`, and `/schedule/`. The suites build and serve their
+  own static export on isolated ports 3200 (landing) and 3201 (mobile), so they
+  never reuse or kill a development server.
+
+## Data operations
+
+- Canonical CSV lives in `packages/landing/src/data/csv/` because the marketing
+  statistics and Rust CLI consume that copy.
+- After editing CSV, regenerate canonical JSON and refresh the vendored mobile
+  copy:
+
+```bash
+node packages/landing/scripts/csv-to-json.mjs
+cp -R packages/landing/src/data/. packages/apps/mobile/tauri/src/data/
+```
+
+- Never hand-edit generated `src/data/json/` files. If accessors or types
+  change, mirror them in the mobile vendored copy as part of the same change.
 
 ## CI and deployment
 
-`.github/workflows/ci.yaml` runs on push and pull request to `master`, plus
-manual dispatch:
+The workflows are split by concern:
 
-1. **CLI check** — `cargo fmt --all -- --check`, `cargo clippy --workspace
---all-targets -- -D warnings`, `cargo test`.
-2. **CLI build** (non-PR) — `cargo build --release` on ubuntu/macos/windows;
-   uploads renamed `grab-food-*` and `grab-food-mcp-*` binaries as artifacts.
-3. Checkout, pnpm 12.16.1, Node from `.nvmrc`, cached pnpm store.
-4. `pnpm install --frozen-lockfile`.
-5. `pnpm typecheck`, `pnpm lint`, `pnpm test`.
-6. `pnpm build` with `BASE_PATH=/companion.grab.food`.
-7. `touch packages/landing/out/.nojekyll`, upload `packages/landing/out` as the Pages
-   artifact.
-8. A **landing-e2e** job installs Chromium and runs `pnpm test:e2e`; the
-   Playwright webServer rebuilds `out/` with `BASE_PATH=''` (no `/companion.grab.food` prefix)
-   and serves it at the root.
-9. On `master`: a **release** job downloads the CLI artifacts, deletes the
-   existing `latest` release/tag, and publishes a new GitHub Release; the
-   Pages artifact is deployed with `actions/deploy-pages`.
+1. **`ci-cli.yaml`** — Rust fmt, clippy, tests, and CLI release-binary
+   artifacts.
+2. **`ci-landing.yaml`** — workspace install, landing-filtered typecheck, lint,
+   unit tests, production build with `BASE_PATH=/companion.grab.food`,
+   Playwright e2e, and GitHub Pages deployment from `master`.
+3. **`ci-mobile.yaml`** — mobile typecheck/lint/unit/e2e checks, plus Android
+   debug APK and unsigned iOS xcarchive artifacts.
+4. **`ci-release.yaml`** — manual workflow that collects successful CLI and
+   mobile artifacts for the checkout SHA and republishes the rolling `latest`
+   GitHub Release.
 
-- **Base path is required.** GitHub Pages serves the project from `/companion.grab.food`, so
-  `next.config.ts` reads `BASE_PATH`. Links and assets must stay relative or
-  base-path-aware.
-- **Pages source is a repo setting.** Set Settings → Pages → Source to
-  **GitHub Actions** once; the workflow cannot do it.
-- **Build outputs are cached by Turborepo.** `out/**` is listed in
-  `turbo.json` so a cached build still produces the Pages artifact.
-- **The site is live at** <https://hieudoanm.github.io/companion.grab.food>.
+Operational notes:
+
+- GitHub Pages serves the project from `/companion.grab.food`, so the landing
+  production build requires `BASE_PATH=/companion.grab.food`.
+- Set Settings → Pages → Source to **GitHub Actions** once; the workflow cannot
+  configure that repository setting.
+- `out/**` is a Turborepo build output so cached builds still produce deployable
+  artifacts.
+- The marketing site is live at
+  <https://hieudoanm.github.io/companion.grab.food>.
+- iOS CI artifacts are unsigned xcarchives; installable IPAs require Apple
+  signing credentials outside CI.
 
 ## Gotchas
 
-- **Data copies are generated.** Never hand-edit `src/data/json/`; edit
-  `src/data/csv/` and run `scripts/csv-to-json.mjs`.
 - **`pnpm lint` is `eslint .` (check only).**
-- **Static export limits.** No dynamic routes without `generateStaticParams`, no
-  route handlers that need a server, no `next/image` optimisation.
-- **Trailing slashes are on.** `trailingSlash: true` means routes resolve as
-  `/foods/wheel/`, not `/foods/wheel`.
-- **Playwright specs cover the real routes** (`/`, `/foods/*`, `/drinks/*`,
-  `/schedule/`). They run in CI and locally with
-  `pnpm --filter @companion.grab.food/landing test:e2e`.
+- Static export limits apply: no dynamic routes without `generateStaticParams`,
+  no server-dependent route handlers, and no `next/image` optimization.
+- `trailingSlash: true` means exported routes resolve as `/foods/wheel/`, not
+  `/foods/wheel`.
+- The Tauri crate is a standalone Cargo workspace under
+  `packages/apps/mobile/tauri/src-tauri`; root `cargo * --workspace` commands do
+  not include it.
+- Do not commit generated `src-tauri/gen/` files, signing secrets, or mobile
+  signing artifacts.

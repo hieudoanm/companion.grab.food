@@ -30,7 +30,7 @@ jobs:
         run: |
           sha="${{ github.sha }}"
           run_id=""
-          for i in $(seq 1 60); do
+          for _ in $(seq 1 60); do
             run_id=$(gh api "repos/${{ github.repository }}/actions/workflows/ci-cli.yaml/runs?head_sha=${sha}&per_page=20" \
               --jq '[.workflow_runs[] | select(.status == "completed" and .conclusion == "success")][0].id // empty' || true)
             [ -n "$run_id" ] && break
@@ -44,12 +44,44 @@ jobs:
             --jq '.artifacts[].name' | while read -r name; do
               case "$name" in cli-grab-food-*) gh run download "${run_id}" --name "$name" --dir dist ;; esac
             done
-      - name: Delete existing latest release
+      - name: Download mobile artifacts (ci-mobile)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release delete ${{ inputs.tag }} --yes --cleanup-tag || true
-          git push origin :refs/tags/${{ inputs.tag }} || true
+          sha="${{ github.sha }}"
+          run_id=""
+          for _ in $(seq 1 60); do
+            run_id=$(gh api "repos/${{ github.repository }}/actions/workflows/ci-mobile.yaml/runs?head_sha=${sha}&per_page=20" \
+              --jq '[.workflow_runs[] | select(.status == "completed" and .conclusion == "success")][0].id // empty' || true)
+            [ -n "$run_id" ] && break
+            sleep 30
+          done
+          if [ -z "$run_id" ]; then
+            echo "No successful ci-mobile run for ${sha}" >&2
+            exit 1
+          fi
+          gh api "repos/${{ github.repository }}/actions/runs/${run_id}/artifacts?per_page=100" \
+            --jq '.artifacts[].name' | while read -r name; do
+              case "$name" in grab-food-companion-*) gh run download "${run_id}" --name "$name" --dir dist ;; esac
+            done
+      - name: Verify release artifacts
+        run: |
+          test -f dist/grab-food-companion-android.apk
+          test -f dist/grab-food-companion-ios.xcarchive.zip
+          test -f dist/cli-grab-food-aarch64-apple-darwin
+          test -f dist/cli-grab-food-x86_64-apple-darwin
+          test -f dist/cli-grab-food-x86_64-unknown-linux-gnu
+          test -f dist/cli-grab-food-aarch64-unknown-linux-gnu
+          test -f dist/cli-grab-food-x86_64-pc-windows-msvc.exe
+          test -f dist/cli-grab-food-aarch64-pc-windows-msvc.exe
+          ls -la dist
+      - name: Delete existing latest release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          gh release delete "$RELEASE_TAG" --yes --cleanup-tag || true
+          git push origin ":refs/tags/$RELEASE_TAG" || true
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v3.1.0
         with:

@@ -7,30 +7,24 @@ test('page has correct title', async ({ page }) => {
   await expect(page).toHaveTitle('Grab Food Companion');
 });
 
-test('home lists the app tools', async ({ page }) => {
+test('home presents the mobile app and download action', async ({ page }) => {
   await page.goto('/');
 
   await expect(
     page.getByRole('heading', { name: "Can't decide what to eat?" })
   ).toBeVisible();
-  await expect(page.getByTestId('tool-card-foodswheel')).toBeVisible();
-  await expect(page.getByTestId('tool-card-foodsrandomizer')).toBeVisible();
-  await expect(page.getByTestId('tool-card-foodsdishes')).toBeVisible();
-  await expect(page.getByTestId('tool-card-drinkswheel')).toBeVisible();
-  await expect(page.getByTestId('tool-card-drinksrandomizer')).toBeVisible();
-  await expect(page.getByTestId('tool-card-drinksdishes')).toBeVisible();
-  await expect(page.getByTestId('tool-card-snackswheel')).toBeVisible();
-  await expect(page.getByTestId('tool-card-snacksrandomizer')).toBeVisible();
-  await expect(page.getByTestId('tool-card-snacksdishes')).toBeVisible();
-  await expect(page.getByTestId('tool-card-schedulevietnam')).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: 'Download the app' }).first()
+  ).toHaveAttribute('href', '/downloads/');
 });
 
-test('navigating to food randomizer works', async ({ page }) => {
+test('downloads page is reachable', async ({ page }) => {
   await page.goto('/');
 
-  await page.getByTestId('tool-card-foodsrandomizer').click();
+  await page.getByRole('link', { name: 'Download the app' }).first().click();
+  await expect(page).toHaveURL(/\/downloads\//);
   await expect(
-    page.getByRole('heading', { name: 'Food Randomizer' })
+    page.getByRole('heading', { name: 'Download Grab Food Companion' })
   ).toBeVisible();
 });
 

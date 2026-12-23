@@ -1,189 +1,109 @@
-# Grab Food Companion
+# 11 — Deployment
 
-> Can't decide what to eat? Spin the reel and let fate pick your next meal from
-> 32 dishes across six world cuisines. Runs everywhere: phone, tablet, laptop,
-> desktop.
+Deployment and release strategy for Grab Food Companion.
 
-![Linux](https://img.shields.io/badge/Linux-22.04%2B-blue)
-![macOS](https://img.shields.io/badge/macOS-13%2B-lightgrey)
-![Windows](https://img.shields.io/badge/Windows-10%2B-blue)
+## Outputs
 
-![grab-food screenshot](https://raw.githubusercontent.com/hieudoanm/hieudoanm.github.io/refs/heads/master/packages/app/hybrid/shopping/store/public/screenshots/companion.grab.food/home.png)
+| Output         | Built by          | Published artifact                                              |
+| -------------- | ----------------- | --------------------------------------------------------------- |
+| Marketing site | `ci-landing.yaml` | GitHub Pages deployment of `packages/landing/out/`              |
+| Android app    | `ci-mobile.yaml`  | `grab-food-companion-android.apk` (debug APK)                   |
+| iOS app        | `ci-mobile.yaml`  | `grab-food-companion-ios.xcarchive.zip` (unsigned archive)      |
+| CLI binaries   | `ci-cli.yaml`     | `cli-grab-food-<target>` binaries for Linux, macOS, and Windows |
 
----
+Desktop Tauri bundles are supported locally with
+`pnpm --filter @companion.grab.food/mobile tauri:build`, but they are not
+currently built or published by CI.
 
-## Latest release
+## Environments
 
-- **Version:** `app-hybrid-food-drink-grab-food-latest` — updates ship continuously.
-- **What's new:** see the [roadmap](ROADMAP) and [CONTRIBUTING](CONTRIBUTING).
+- **Local development:** landing on `http://localhost:3000`, mobile web app on
+  `http://localhost:3100`.
+- **Marketing production:** <https://hieudoanm.github.io/companion.grab.food>,
+  deployed by GitHub Pages. The production landing build must set
+  `BASE_PATH=/companion.grab.food`.
+- **Native mobile:** the Tauri shell loads the base-path-free static export in
+  `packages/apps/mobile/tauri/out/`.
 
----
+## CI workflows
 
-## Installation
+### `ci-cli.yaml`
 
-Pick the file that matches your platform.
+Runs on pushes and pull requests to `master`:
 
-### Downloads
+1. `cargo fmt --all -- --check`
+2. `cargo clippy --workspace --all-targets -- -D warnings`
+3. `cargo test --workspace`
+4. On non-PR events, builds `grab-food` release binaries on the Linux, macOS,
+   and Windows matrix and uploads them as short-lived artifacts.
 
-| No  | Platform | Distro | Architecture | Requirements | Download Link                              | Note             |
-| --- | -------- | ------ | ------------ | ------------ | ------------------------------------------ | ---------------- |
-| 1   | Android  |        | Universal    | 14.+         | [Download `.apk`][download-apk]            | Install directly |
-| 2   | Android  |        | Universal    | 14.+         | [Download `.aab`][download-aab]¹           | For store upload |
-| 3   | Linux    | Ubuntu | amd64        | 22.04.+      | [Download `.AppImage`][download-app-image] | Run — no install |
-| 4   | Linux    | Fedora | amd64        | 40.+         | [Download `.rpm`][download-rpm]            |                  |
-| 5   | Linux    | Debian | amd64        | 13.+         | [Download `.deb`][download-deb]            |                  |
-| 6   | macOS    |        | aarch64      | 13.+         | [Download `.dmg`][download-dmg]²           | Apple Silicon    |
-| 7   | Windows  |        | x64          | 10.+         | [Download `.msi`][download-msi]            |                  |
-| 8   | Windows  |        | x64          | 10.+         | [Download `.exe`][download-exe]            | Portable         |
+### `ci-landing.yaml`
 
-[download-apk]: https://github.com/hieudoanm/hieudoanm.github.io/releases/download/app-hybrid-food-drink-grab-food-latest/companion.grab.food.apk
-[download-aab]: https://github.com/hieudoanm/hieudoanm.github.io/releases/download/app-hybrid-food-drink-grab-food-latest/companion.grab.food.aab
-[download-app-image]: https://github.com/hieudoanm/hieudoanm.github.io/releases/download/app-hybrid-food-drink-grab-food-latest/companion.grab.food.AppImage
-[download-deb]: https://github.com/hieudoanm/hieudoanm.github.io/releases/download/app-hybrid-food-drink-grab-food-latest/companion.grab.food.deb
-[download-rpm]: https://github.com/hieudoanm/hieudoanm.github.io/releases/download/app-hybrid-food-drink-grab-food-latest/companion.grab.food.rpm
-[download-dmg]: https://github.com/hieudoanm/hieudoanm.github.io/releases/download/app-hybrid-food-drink-grab-food-latest/companion.grab.food.dmg
-[download-msi]: https://github.com/hieudoanm/hieudoanm.github.io/releases/download/app-hybrid-food-drink-grab-food-latest/companion.grab.food.msi
-[download-exe]: https://github.com/hieudoanm/hieudoanm.github.io/releases/download/app-hybrid-food-drink-grab-food-latest/companion.grab.food.exe
+Runs for landing/shared workspace changes:
 
-¹ The `.aab` bundle is used when submitting to the Google Play Store; install
-the `.apk` directly on devices instead. ² The `.dmg` is built for Apple Silicon
-(M-series) Macs.
+1. `pnpm install --frozen-lockfile`
+2. Landing-filtered `pnpm typecheck`, `pnpm lint`, and `pnpm test`
+3. Landing `pnpm build` with `BASE_PATH=/companion.grab.food`
+4. Playwright e2e against the exported site
+5. On `master`, uploads `packages/landing/out/` and deploys it with
+   `actions/deploy-pages`
 
-### Checksums
+The repository's Pages source must be set to **GitHub Actions** once in Settings
+→ Pages; the workflow cannot configure that setting.
 
-> 🛡️ **Verify your download.** Every asset is published with a SHA-256 digest so
-> you can confirm the file you got is exactly the file we shipped. See
-> [SHA256SUMS.txt][checksums].
+### `ci-mobile.yaml`
 
-[checksums]: https://github.com/hieudoanm/hieudoanm.github.io/releases/download/app-hybrid-food-drink-grab-food-latest/SHA256SUMS.txt
+Runs on pushes and pull requests to `master`:
 
-### Build from Source
+1. Mobile web quality: typecheck, lint, Vitest, and Playwright e2e
+2. Android job: initializes the generated project, applies the portrait patch,
+   builds a debug APK, and uploads `grab-food-companion-android.apk`
+3. iOS job: initializes the generated project, applies the portrait patch,
+   builds an unsigned debug xcarchive, and uploads
+   `grab-food-companion-ios.xcarchive.zip`
 
-Prefer to build it yourself? Clone, install, and build in three steps:
+The iOS artifact is not an installable IPA. Installing or distributing it
+requires Apple signing credentials and a separate signing/export step.
+
+### `ci-release.yaml`
+
+Manual workflow. It finds successful `ci-cli` and `ci-mobile` runs for the
+selected checkout SHA, downloads their artifacts, deletes the existing rolling
+release/tag when present, and publishes `dist/*` to the `latest` GitHub Release
+(or the tag supplied as the `tag` workflow input).
+
+Use `scripts/release.sh [tag] [ref]` to dispatch it. Artifacts are retained for
+seven days, so run the release soon after the producing CI workflows finish.
+
+## Release operations
 
 ```bash
-git clone https://github.com/hieudoanm/hieudoanm.github.io.git
-cd packages/app/hybrid/food-drink/companion.grab.food
-pnpm install
-pnpm tauri build
+# Push or select the ref whose CI artifacts should be published, then:
+scripts/release.sh latest master
 ```
 
-See [PACKAGING](PACKAGING) for per-platform build checklists and
-[CONTRIBUTING](CONTRIBUTING) for setup and dev commands.
+The downloads page links these rolling-release asset names:
 
----
+- `grab-food-companion-android.apk`
+- `grab-food-companion-ios.xcarchive.zip`
+- `cli-grab-food-aarch64-apple-darwin`
+- `cli-grab-food-x86_64-apple-darwin`
+- `cli-grab-food-x86_64-unknown-linux-gnu`
+- `cli-grab-food-aarch64-unknown-linux-gnu`
+- `cli-grab-food-x86_64-pc-windows-msvc.exe`
+- `cli-grab-food-aarch64-pc-windows-msvc.exe`
 
-## About
+## Rollback
 
-Can't decide what to eat? Spin the slot-machine reel and let fate pick.
+- **Landing:** redeploy the previous successful `ci-landing` Pages artifact or
+  revert the commit and push to `master`.
+- **Rolling release:** dispatch `ci-release.yaml` against the previous ref after
+  its artifact-producing workflows have completed.
+- **Mobile:** because Android/iOS artifacts are debug/unsigned distribution
+  artifacts rather than store releases, rollback means republishing the prior
+  rolling release; there is no store rollout state in this repository.
 
-- **32 dishes** — the reel draws from every one of them.
-- **Six world cuisines** — the dishes span six cuisines around the world.
+## Secrets and signing
 
-Quick, fun, and runs on any device.
-
----
-
-## Features
-
-Let the reel decide your next meal.
-
-### 🔨 Project Foundation
-
-- Monorepo scaffold following the lingo app conventions
-  (`packages/app/hybrid/food-drink/companion.grab.food`)
-- Next.js static export validated against Tauri's `out` expectations
-- Tauri desktop shell boots and loads the exported Next.js build
-- Shared design system: DaisyUI `grab-food` theme (light default) with `grab-food-dark`
-  toggle, base layout, navigation shell
-- CI: lint, typecheck, build web export, build Tauri desktop artifact
-- Unit test coverage thresholds enforced at 80% global
-
-### 🏠 Home & Navigation
-
-- Card grid listing the Food Randomizer tool with icon and description
-- Tool route rendered directly, opened from the home card grid
-- Theme toggle in template header; choice persisted in localStorage
-
-### 🎰 Food Randomizer
-
-- Slot-machine style reel cycling dish names while spinning
-- 32 dishes across six cuisines: Italy, Korea, Japan, Thailand, Vietnam and
-  Mexico (`randomizer/constants.ts`)
-- Cuisine picker with search, cuisine filter chips and expandable groups;
-  supports locking a single dish before spinning
-- Spin via button or keyboard (Space / Enter); ignored while typing
-- Landed dishes link to a Google search for quick research
-- How-to-play modal explaining the flow
-- Local spin counter shown under the reel
-
-### 📁 Data Model
-
-- `Cuisine { emoji, value, label }` and `Food { emoji, value, label, category }`
-- `FOOD_OPTIONS` maps every cuisine plus `all` to dish label lists used by the
-  reel animation and random pick
-
----
-
-## First run
-
-- **macOS:** Right-click the `.dmg` → "Open" to bypass Gatekeeper, then drag the
-  app to your Applications folder.
-- **Linux (AppImage):** `chmod +x grab-food.AppImage` then run it — no install
-  needed.
-- **Windows:** SmartScreen may flag the `.msi` — click "More info" → "Run
-  anyway".
-
----
-
-## Next steps
-
-- Want to contribute? Read [CONTRIBUTING](CONTRIBUTING).
-- Curious what's coming? Check the [ROADMAP](ROADMAP).
-
----
-
-## License
-
-See [LICENSE](LICENSE).
-
-# Packaging
-
-Food ships as a Tauri 2 desktop app and a static web export.
-
-## Desktop (Tauri)
-
-pnpm build # static export to out/ pnpm tauri build # platform bundles into
-src-tauri/target/release/bundle/
-
-CI builds every platform on pushes touching this app:
-
-| Platform | Artifacts           |
-| -------- | ------------------- |
-| Linux    | `.AppImage`, `.deb` |
-| macOS    | `.dmg` (aarch64)    |
-| Windows  | `.msi` (x64)        |
-
-Artifacts attach to the `app-hybrid-education-grab-food-latest` release tag with
-versions stripped from filenames; `SHA256SUMS.txt` accompanies them.
-
-## Updater
-
-`tauri.conf.json` points the updater plugin at the rolling release:
-
-https://github.com/hieudoanm/hieudoanm.github.io/releases/latest/download/latest.json
-
-Releases must be signed with the key whose public half is embedded in
-`tauri.conf.json` (`pubkey`).
-
-## Web
-
-The site's root post-build script rebuilds each hybrid app with
-`BASE_PATH=/downloads/<slug>` and copies `out/` to `docs/downloads/<slug>/`.
-
-## Checklist
-
-1. `pnpm test` green (coverage >= 80%)
-2. `pnpm lint` clean
-3. `pnpm build` exports without errors
-4. Version bumped in `package.json` + `tauri.conf.json`
+No mobile signing secrets are stored in the repository. Do not commit keystores,
+provisioning profiles, certificates, or generated `src-tauri/gen/` projects.

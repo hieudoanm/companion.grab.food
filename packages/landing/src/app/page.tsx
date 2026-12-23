@@ -1,24 +1,10 @@
 import type { Metadata } from 'next';
 import { NextPage } from 'next';
-import {
-  PiCalendarBlank,
-  PiCircleNotch,
-  PiCookie,
-  PiHamburger,
-  PiListDashes,
-  PiWifiSlash,
-  PiWine,
-} from 'react-icons/pi';
-import {
-  CourseGrid,
-  scheduleToCourseItem,
-  type CourseItem,
-} from '@/components/templates/HomeTemplate';
+import { PiCalendarBlank, PiListDashes, PiWifiSlash } from 'react-icons/pi';
 import Footer from '@/components/molecules/Footer';
 import Features, { type Feature } from '@/components/molecules/Features';
 import CTA from '@/components/molecules/CTA';
 import Hero from '@/components/molecules/Hero';
-import SectionHead from '@/components/molecules/SectionHead';
 import { countries, foodsAndDrinks, listSchedules } from '@/data';
 
 export const metadata: Metadata = {
@@ -43,67 +29,8 @@ const FEATURES: Feature[] = [
   },
 ];
 
-const APP_ITEMS: CourseItem[] = [
-  {
-    label: 'Food Wheel',
-    description: 'Spin to pick a cuisine to eat from',
-    icon: PiCircleNotch,
-    href: '/foods/wheel/',
-  },
-  {
-    label: 'Food Randomizer',
-    description: 'Spin the reel to pick what to eat today',
-    icon: PiHamburger,
-    href: '/foods/randomizer/',
-  },
-  {
-    label: 'Food Dishes',
-    description: 'Browse and search food dishes by cuisine',
-    icon: PiListDashes,
-    href: '/foods/dishes/',
-  },
-  {
-    label: 'Drink Wheel',
-    description: 'Spin to pick a cuisine to drink from',
-    icon: PiCircleNotch,
-    href: '/drinks/wheel/',
-  },
-  {
-    label: 'Drink Randomizer',
-    description: 'Spin the reel to pick what to drink today',
-    icon: PiWine,
-    href: '/drinks/randomizer/',
-  },
-  {
-    label: 'Drink Dishes',
-    description: 'Browse and search drinks by cuisine',
-    icon: PiListDashes,
-    href: '/drinks/dishes/',
-  },
-  {
-    label: 'Snack Wheel',
-    description: 'Spin to pick a cuisine for a snack',
-    icon: PiCircleNotch,
-    href: '/snacks/wheel/',
-  },
-  {
-    label: 'Snack Randomizer',
-    description: 'Spin the reel to pick a snack or dessert',
-    icon: PiCookie,
-    href: '/snacks/randomizer/',
-  },
-  {
-    label: 'Snack Dishes',
-    description: 'Browse and search snacks by cuisine',
-    icon: PiListDashes,
-    href: '/snacks/dishes/',
-  },
-];
-
-const SCHEDULE_ITEMS = listSchedules().map(scheduleToCourseItem);
-
 const STATS = [
-  { value: foodsAndDrinks.length, label: 'dishes' },
+  { value: foodsAndDrinks.length, label: 'items' },
   { value: countries.length, label: 'cuisines' },
   { value: listSchedules().length, label: 'schedules' },
 ];
@@ -119,11 +46,12 @@ const HomePage: NextPage = () => {
               <span className="text-primary">what to eat?</span>
             </>
           }
-          description="Spin the wheel, roll the reel, or follow a weekly schedule — Grab Food Companion turns dinner indecision into a game."
-          primary={{ label: 'Spin the wheel', href: '/foods/wheel/' }}
+          description="Grab Food Companion turns dinner indecision into a game with cuisine wheels, dish randomizers and weekly dining schedules — now packaged as a mobile app."
+          primary={{ label: 'Download the app', href: '/downloads/' }}
           secondary={{
-            label: 'Try the randomizer',
-            href: '/foods/randomizer/',
+            label: 'View on GitHub',
+            href: 'https://github.com/hieudoanm/companion.grab.food',
+            external: true,
           }}
           stats={STATS}>
           <figure className="w-full max-w-sm justify-self-center lg:justify-self-end">
@@ -147,26 +75,14 @@ const HomePage: NextPage = () => {
 
         <Features
           title="Everything you need to end dinner indecision."
-          description="Fast, offline, and free — every tool in one place."
+          description="Fast, offline, and free — every tool in one mobile app."
           features={FEATURES}
         />
-
-        <section
-          id="apps"
-          className="border-base-content/10 bg-base-200 border-t">
-          <div className="mx-auto w-full max-w-6xl px-5 py-20">
-            <SectionHead
-              title="Apps"
-              description="Every tool in one place — wheels, reels, menus, and weekly dining schedules."
-            />
-            <CourseGrid wide items={[...APP_ITEMS, ...SCHEDULE_ITEMS]} />
-          </div>
-        </section>
 
         <CTA
           title="Still can't decide?"
           description="Let fate pick tonight's meal — it takes less time than scrolling delivery apps."
-          primary={{ label: 'Download', href: '/downloads/' }}
+          primary={{ label: 'Download the app', href: '/downloads/' }}
           secondary={{
             label: 'View Docs',
             href: 'https://github.com/hieudoanm/companion.grab.food#readme',
