@@ -83,7 +83,7 @@ jobs:
           gh release delete "$RELEASE_TAG" --yes --cleanup-tag || true
           git push origin ":refs/tags/$RELEASE_TAG" || true
       - name: Publish GitHub Release
-        uses: softprops/action-gh-release@v3.1.0
+        uses: softprops/action-gh-release@v3.1.1
         with:
           tag_name: ${{ inputs.tag }}
           name: Grab Food Companion (${{ inputs.tag }})
