@@ -17,6 +17,14 @@ weekly dining schedules, plus a static marketing site.
 [Live site](https://hieudoanm.github.io/companion.grab.food) ·
 [Technical docs](./AGENTS.md) · [Product spec](./docs/README.md)
 
+## Screenshots
+
+![Landing](packages/landing/screenshots/00-home.png)
+
+|                                                             |     |
+| ----------------------------------------------------------- | --- |
+| ![Downloads](packages/landing/screenshots/01-downloads.png) |     |
+
 ## Features
 
 | Feature              | Mobile route          | What it does                                     |
