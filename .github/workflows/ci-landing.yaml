@@ -53,7 +53,7 @@ jobs:
       - name: Lint
         run: pnpm --filter @companion.grab.food/landing lint
       - name: Test
-        run: pnpm --filter @companion.grab.food/landing test
+        run: pnpm --filter @companion.grab.food/landing test:coverage
       # The site is served from https://hieudoanm.github.io/companion.grab.food, so the static
       # export needs the project base path baked in at build time.
       - name: Build
