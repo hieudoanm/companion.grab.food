@@ -54,3 +54,59 @@ target/
 
 # tracers
 .tracers/cache/
+
+# Node / pnpm / Turborepo / Next.js
+node_modules/
+.turbo/
+dist/
+coverage/
+out/
+.next/
+pnpm-debug.log*
+
+# Rust / Cargo
+**/*.rs.bk
+*.profraw
+*.profdata
+
+# Python / uv
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+# Android / Gradle / Kotlin
+.gradle/
+.kotlin/
+.cxx/
+local.properties
+*.iml
+.idea/
+*.keystore
+*.jks
+
+# Native build outputs (.NET / Swift)
+bin/
+obj/
+.build/
+*.user
+*.suo
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+
+# Test artifacts
+test-results/
+playwright-report/
+
+# Logs
+*.log
+
+# OS files
+Thumbs.db
