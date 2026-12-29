@@ -3,7 +3,7 @@
 Grab Food Companion marketing site: Next.js 16 App Router static export
 (`output: 'export'`) → `out/`, deployed to GitHub Pages at
 `https://hieudoanm.github.io/companion.grab.food`. The interactive food app
-lives in `packages/apps/mobile/tauri`, not here.
+lives in `packages/apps/cross/tauri`, not here.
 
 ## Structure
 
@@ -32,7 +32,7 @@ lives in `packages/apps/mobile/tauri`, not here.
   `--font-sans`/`--font-mono`; do not add other typefaces.
 - Food data remains here because the marketing page reports dataset stats and
   the Rust CLI reads `src/data/json/`; user-facing app routes and interactive
-  randomizer components live in `packages/apps/mobile/tauri`. Do not re-add
+  randomizer components live in `packages/apps/cross/tauri`. Do not re-add
   `/foods/*`, `/drinks/*`, `/snacks/*`, or `/schedule` routes to the landing
   site.
 - Vitest treats every file inside `__tests__/` as a suite: keep shared fixtures
@@ -43,10 +43,10 @@ lives in `packages/apps/mobile/tauri`, not here.
   `src/styles/globals.css`, applied via `data-theme` on `<html>`.
 - **Data:** CSV is canonical — edit `src/data/csv/*.csv`, regenerate JSON with
   `node scripts/csv-to-json.mjs` (`pnpm foods:convert`); never hand-edit
-  `src/data/json/`. The copy under `packages/apps/mobile/tauri/src/data/` must
+  `src/data/json/`. The copy under `packages/apps/cross/tauri/src/data/` must
   stay byte-identical until the data is extracted into a shared package; refresh
   it with
-  `cp -R packages/landing/src/data/. packages/apps/mobile/tauri/src/data/` after
+  `cp -R packages/landing/src/data/. packages/apps/cross/tauri/src/data/` after
   regenerating JSON. Shapes: `Food`/`Cuisine`/`ScheduleEntry` per
   `src/data/types.ts`; `FOOD_OPTIONS` maps options for the mobile reel/picker.
 - **Footer** follows the shared contract

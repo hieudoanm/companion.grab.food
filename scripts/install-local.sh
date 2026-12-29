@@ -12,7 +12,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-MOBILE_DIR="$ROOT/packages/apps/mobile/tauri"
+MOBILE_DIR="$ROOT/packages/apps/cross/tauri"
 PACKAGE_NAME="io.github.hieudoanm.companion.grab.food"
 APK_GLOB="$MOBILE_DIR/src-tauri/gen/android/app/build/outputs/apk"
 BUILD_APK=1
@@ -82,7 +82,7 @@ if [ "$BUILD_APK" -eq 1 ]; then
   pnpm install --frozen-lockfile
 
   log "building static export"
-  pnpm --filter @companion.grab.food/mobile build
+  pnpm --filter @companion.grab.food/tauri build
 
   log "building debug APK (aarch64)"
   cd "$MOBILE_DIR"

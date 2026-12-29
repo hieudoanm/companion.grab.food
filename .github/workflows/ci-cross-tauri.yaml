@@ -1,4 +1,4 @@
-name: CI / Mobile
+name: CI / Cross Tauri
 
 permissions:
   contents: read
@@ -6,37 +6,37 @@ permissions:
 on:
   push:
     paths:
-      - '.github/workflows/ci-mobile.yaml'
+      - '.github/workflows/ci-cross-tauri.yaml'
       - '.ovm.toml'
       - pnpm-lock.yaml
       - pnpm-workspace.yaml
       - turbo.json
-      - packages/apps/mobile/**
+      - packages/apps/cross/**
     branches: ['master']
   pull_request:
     paths:
-      - '.github/workflows/ci-mobile.yaml'
+      - '.github/workflows/ci-cross-tauri.yaml'
       - '.ovm.toml'
       - pnpm-lock.yaml
       - pnpm-workspace.yaml
       - turbo.json
-      - packages/apps/mobile/**
+      - packages/apps/cross/**
     branches: ['master']
   workflow_dispatch:
 
 concurrency:
   group:
-    ci-mobile-${{ github.workflow }}-${{ github.event.pull_request.number ||
-    github.ref }}
+    ci-cross-tauri-${{ github.workflow }}-${{ github.event.pull_request.number
+    || github.ref }}
   cancel-in-progress: true
 
 jobs:
-  mobile-web:
-    name: Mobile - Web Quality
+  cross-web:
+    name: Cross - Web Quality
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: packages/apps/mobile/tauri
+        working-directory: packages/apps/cross/tauri
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
@@ -68,12 +68,12 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: test-e2e-mobile
-          path: packages/apps/mobile/tauri/playwright-report/
+          name: test-e2e-cross
+          path: packages/apps/cross/tauri/playwright-report/
           retention-days: 7
 
-  mobile-tauri:
-    name: Mobile - Tauri (${{ matrix.platform }})
+  cross-tauri:
+    name: Cross - Tauri (${{ matrix.platform }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     strategy:
@@ -119,21 +119,21 @@ jobs:
 
       - name: Initialize Android project
         if: matrix.platform == 'android'
-        working-directory: packages/apps/mobile/tauri
+        working-directory: packages/apps/cross/tauri
         run: |
           pnpm exec tauri android init --ci --skip-targets-install
           node scripts/tauri-mobile-orient.mjs
 
       - name: Build debug APK
         if: matrix.platform == 'android'
-        working-directory: packages/apps/mobile/tauri
+        working-directory: packages/apps/cross/tauri
         run: pnpm exec tauri android build --ci --debug --apk --target aarch64
 
       - name: Stage APK
         if: matrix.platform == 'android'
         shell: bash
         run: |
-          APK="$(find packages/apps/mobile/tauri/src-tauri/gen/android/app/build/outputs/apk -name '*.apk' | head -n 1)"
+          APK="$(find packages/apps/cross/tauri/src-tauri/gen/android/app/build/outputs/apk -name '*.apk' | head -n 1)"
           test -n "$APK"
           cp "$APK" grab-food-companion-android.apk
 
@@ -148,21 +148,21 @@ jobs:
 
       - name: Initialize iOS project
         if: matrix.platform == 'ios'
-        working-directory: packages/apps/mobile/tauri
+        working-directory: packages/apps/cross/tauri
         run: |
           pnpm exec tauri ios init --ci --skip-targets-install
           node scripts/tauri-mobile-orient.mjs
 
       - name: Build unsigned iOS archive
         if: matrix.platform == 'ios'
-        working-directory: packages/apps/mobile/tauri
+        working-directory: packages/apps/cross/tauri
         run: pnpm exec tauri ios build --ci --debug --no-sign --archive-only
 
       - name: Package iOS archive
         if: matrix.platform == 'ios'
         shell: bash
         run: |
-          ARCHIVE="$(find packages/apps/mobile/tauri/src-tauri/gen/apple/build -maxdepth 1 -name '*.xcarchive' -print -quit)"
+          ARCHIVE="$(find packages/apps/cross/tauri/src-tauri/gen/apple/build -maxdepth 1 -name '*.xcarchive' -print -quit)"
           test -n "$ARCHIVE"
           cd "$(dirname "$ARCHIVE")"
           zip -qry "$GITHUB_WORKSPACE/grab-food-companion-ios.xcarchive.zip" "$(basename "$ARCHIVE")"

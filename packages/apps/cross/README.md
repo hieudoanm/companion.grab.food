@@ -1,4 +1,4 @@
-# packages/apps/mobile — Grab Food Companion mobile app
+# packages/apps/cross — Grab Food Companion mobile app
 
 Mobile app package: a self-contained Next.js 16 static export (food, drink and
 snack randomizers plus a weekly meal schedule) wrapped by a Tauri 2 shell for
@@ -6,7 +6,7 @@ Android/iOS/desktop. See `tauri/AGENTS.md` for package conventions.
 
 ## Layout
 
-- `tauri/` (`@companion.grab.food/mobile`) — the app itself:
+- `tauri/` (`@companion.grab.food/tauri`) — the app itself:
   - `src/app/` — app hub `/` plus `(app)` routes:
     `/foods/{wheel,randomizer,dishes}`, `/drinks/{wheel,randomizer,dishes}`,
     `/snacks/{wheel,randomizer,dishes}`, `/schedule`, `/schedule/[slug]`
@@ -19,8 +19,8 @@ Android/iOS/desktop. See `tauri/AGENTS.md` for package conventions.
 
 ## Commands
 
-Run from `packages/apps/mobile/tauri` (or via
-`pnpm --filter @companion.grab.food/mobile`):
+Run from `packages/apps/cross/tauri` (or via
+`pnpm --filter @companion.grab.food/tauri`):
 
 ```bash
 pnpm dev                        # Next.js dev server on :3100
@@ -45,7 +45,7 @@ Install the built debug APK on a connected Android phone:
   is `http://localhost:3100`.
 - The canonical CSV data lives in `packages/landing/src/data/csv/`; this
   package's `src/data/` is a byte-identical copy — refresh it with
-  `cp -R packages/landing/src/data/. packages/apps/mobile/tauri/src/data/` after
+  `cp -R packages/landing/src/data/. packages/apps/cross/tauri/src/data/` after
   regenerating JSON; never hand-edit generated JSON.
 - Pages are thin and compose atomic components; DaisyUI themes
   `grab-food-light`/`grab-food-dark` persist under `grab-food-theme`.

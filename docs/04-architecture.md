@@ -14,7 +14,7 @@
 ```txt
 packages/
 ├── landing/                # marketing site: / and /downloads
-└── apps/mobile/tauri/      # mobile app static export + Tauri 2 shell
+└── apps/cross/tauri/      # mobile app static export + Tauri 2 shell
     ├── src/app/            # / app hub + (app) route group
     ├── src/components/     # atoms / molecules / organisms / templates
     ├── src/data/           # vendored canonical CSV + generated JSON
@@ -57,7 +57,7 @@ uses `BASE_PATH=/companion.grab.food` and exposes the value as
 
 ## Tauri Shell
 
-`packages/apps/mobile/tauri/src-tauri/` is a minimal Tauri v2 shell: no plugins,
+`packages/apps/cross/tauri/src-tauri/` is a minimal Tauri v2 shell: no plugins,
 default core permissions in `capabilities/default.json`, static frontend loaded
 from `../out`, and mobile entrypoint support in `lib.rs`.
 
@@ -83,22 +83,22 @@ Run from the repository root unless noted.
 ```bash
 pnpm install          # install workspace dependencies
 pnpm dev              # turbo run dev -> landing :3000, mobile :3100
-pnpm build            # turbo run build -> landing/out + apps/mobile/tauri/out
+pnpm build            # turbo run build -> landing/out + apps/cross/tauri/out
 pnpm lint             # turbo run lint (eslint in both Next.js packages)
 pnpm typecheck        # turbo run typecheck (tsc --noEmit)
 pnpm test             # turbo run test (Vitest, 80% coverage thresholds)
 pnpm format           # turbo run format (Prettier, writes)
 
 pnpm --filter @companion.grab.food/landing test:e2e     # landing Playwright
-pnpm --filter @companion.grab.food/mobile test:e2e      # mobile app Playwright
-pnpm --filter @companion.grab.food/mobile tauri:dev     # Tauri shell
+pnpm --filter @companion.grab.food/tauri test:e2e      # mobile app Playwright
+pnpm --filter @companion.grab.food/tauri tauri:dev     # Tauri shell
 node packages/landing/scripts/csv-to-json.mjs  # regenerate canonical JSON from CSV
 
 cargo build --workspace                # build grab-food + grab-food-mcp (crates/*)
 cargo test --workspace                 # Rust tests
 cargo clippy --workspace --all-targets -- -D warnings
 cargo fmt --all -- --check
-(cd packages/apps/mobile/tauri/src-tauri && cargo fmt --all -- --check && cargo clippy --all-targets -- -D warnings && cargo test)  # Tauri shell
+(cd packages/apps/cross/tauri/src-tauri && cargo fmt --all -- --check && cargo clippy --all-targets -- -D warnings && cargo test)  # Tauri shell
 ./target/debug/grab-food --help              # countries/foods/drinks/snacks/pick/schedules/schedule/stats/mcp/tui
 ./target/debug/grab-food mcp                 # run the MCP server over stdio
 ./target/debug/grab-food-mcp --help          # same server as a standalone binary: stdio, or --http <addr> [--token]
@@ -106,20 +106,20 @@ cargo fmt --all -- --check
 
 ## Workspace layout
 
-| Path                                        | Contents                                                                                                                                                                |
-| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `packages/landing/src/app`                  | Marketing routes `/` and `/downloads`; error/loading/not-found boundaries; `robots.ts`                                                                                  |
-| `packages/apps/mobile/tauri/src/app`        | Mobile `/` hub plus `(app)` routes for foods, drinks, snacks and schedules                                                                                              |
-| `packages/apps/mobile/tauri/src/components` | Atomic UI split: atoms, molecules, organisms and templates                                                                                                              |
-| `packages/apps/mobile/tauri/src/data`       | Vendored byte-identical data copy used by the mobile app so the native bundle is self-contained                                                                         |
-| `packages/apps/mobile/tauri/src/hooks`      | `useFoodPicker`, offline and service-worker hooks                                                                                                                       |
-| `packages/apps/mobile/tauri/src-tauri`      | Tauri v2 shell configuration, Rust entrypoints, capabilities and icons                                                                                                  |
-| `packages/landing/src/data`                 | Canonical CSV/JSON data used by the marketing site statistics and Rust crates                                                                                           |
-| `packages/landing/e2e`                      | Marketing Playwright specs                                                                                                                                              |
-| `packages/apps/mobile/tauri/e2e`            | Mobile app Playwright specs                                                                                                                                             |
-| `packages/landing/scripts`                  | `csv-to-json.mjs` — regenerates `src/data/json/` from `src/data/csv/`                                                                                                   |
-| `crates/grab-food-cli`                      | Rust CLI (`grab-food` binary) over the static JSON data; `src/lib.rs` exposes `grab_food_cli::{data,tui,mcp,mcp_http}` — `grab-food mcp` runs the MCP server in-process |
-| `crates/grab-food-mcp`                      | Standalone `grab-food-mcp` binary: thin wrapper re-exporting `grab_food_cli::mcp`/`mcp_http` (stdio or streamable-HTTP JSON-RPC tools)                                  |
+| Path                                       | Contents                                                                                                                                                                |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/landing/src/app`                 | Marketing routes `/` and `/downloads`; error/loading/not-found boundaries; `robots.ts`                                                                                  |
+| `packages/apps/cross/tauri/src/app`        | Mobile `/` hub plus `(app)` routes for foods, drinks, snacks and schedules                                                                                              |
+| `packages/apps/cross/tauri/src/components` | Atomic UI split: atoms, molecules, organisms and templates                                                                                                              |
+| `packages/apps/cross/tauri/src/data`       | Vendored byte-identical data copy used by the mobile app so the native bundle is self-contained                                                                         |
+| `packages/apps/cross/tauri/src/hooks`      | `useFoodPicker`, offline and service-worker hooks                                                                                                                       |
+| `packages/apps/cross/tauri/src-tauri`      | Tauri v2 shell configuration, Rust entrypoints, capabilities and icons                                                                                                  |
+| `packages/landing/src/data`                | Canonical CSV/JSON data used by the marketing site statistics and Rust crates                                                                                           |
+| `packages/landing/e2e`                     | Marketing Playwright specs                                                                                                                                              |
+| `packages/apps/cross/tauri/e2e`            | Mobile app Playwright specs                                                                                                                                             |
+| `packages/landing/scripts`                 | `csv-to-json.mjs` — regenerates `src/data/json/` from `src/data/csv/`                                                                                                   |
+| `crates/grab-food-cli`                     | Rust CLI (`grab-food` binary) over the static JSON data; `src/lib.rs` exposes `grab_food_cli::{data,tui,mcp,mcp_http}` — `grab-food mcp` runs the MCP server in-process |
+| `crates/grab-food-mcp`                     | Standalone `grab-food-mcp` binary: thin wrapper re-exporting `grab_food_cli::mcp`/`mcp_http` (stdio or streamable-HTTP JSON-RPC tools)                                  |
 
 ## Architecture
 
@@ -144,9 +144,9 @@ cargo fmt --all -- --check
 - **CSV is the source of truth.** Edit `packages/landing/src/data/csv/*.csv`,
   then run `node packages/landing/scripts/csv-to-json.mjs` — it rewrites
   `packages/landing/src/data/json/*.json`. The mobile package carries a
-  byte-identical vendored copy under `packages/apps/mobile/tauri/src/data/`;
+  byte-identical vendored copy under `packages/apps/cross/tauri/src/data/`;
   refresh it with
-  `cp -R packages/landing/src/data/. packages/apps/mobile/tauri/src/data/` after
+  `cp -R packages/landing/src/data/. packages/apps/cross/tauri/src/data/` after
   regenerating the canonical JSON.
 - **`Food` shape.** `{ country, category, subcategory, value, label, emoji }`.
   `value` is the stable slug; `label` is display text. `meal-foods.json` holds

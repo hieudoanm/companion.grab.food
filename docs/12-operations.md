@@ -13,18 +13,18 @@ pnpm dev          # landing on :3000, mobile app on :3100
 
 Run from the repository root unless noted.
 
-| Command                                                 | Purpose                                             |
-| ------------------------------------------------------- | --------------------------------------------------- |
-| `pnpm dev`                                              | Next.js dev servers through Turborepo               |
-| `pnpm build`                                            | Static exports in both packages' `out/` directories |
-| `pnpm test`                                             | Vitest unit tests with coverage gates               |
-| `pnpm lint`                                             | ESLint                                              |
-| `pnpm typecheck`                                        | TypeScript without emitting                         |
-| `pnpm format`                                           | Prettier, writing changes                           |
-| `pnpm --filter @companion.grab.food/landing test:e2e`   | Landing Playwright suite                            |
-| `pnpm --filter @companion.grab.food/mobile test:e2e`    | Mobile app Playwright suite                         |
-| `pnpm --filter @companion.grab.food/mobile tauri:dev`   | Tauri desktop shell                                 |
-| `pnpm --filter @companion.grab.food/mobile tauri:build` | Tauri desktop bundles                               |
+| Command                                                | Purpose                                             |
+| ------------------------------------------------------ | --------------------------------------------------- |
+| `pnpm dev`                                             | Next.js dev servers through Turborepo               |
+| `pnpm build`                                           | Static exports in both packages' `out/` directories |
+| `pnpm test`                                            | Vitest unit tests with coverage gates               |
+| `pnpm lint`                                            | ESLint                                              |
+| `pnpm typecheck`                                       | TypeScript without emitting                         |
+| `pnpm format`                                          | Prettier, writing changes                           |
+| `pnpm --filter @companion.grab.food/landing test:e2e`  | Landing Playwright suite                            |
+| `pnpm --filter @companion.grab.food/tauri test:e2e`    | Mobile app Playwright suite                         |
+| `pnpm --filter @companion.grab.food/tauri tauri:dev`   | Tauri desktop shell                                 |
+| `pnpm --filter @companion.grab.food/tauri tauri:build` | Tauri desktop bundles                               |
 
 Rust validation:
 
@@ -33,7 +33,7 @@ cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 
-(cd packages/apps/mobile/tauri/src-tauri &&
+(cd packages/apps/cross/tauri/src-tauri &&
   cargo fmt --all -- --check &&
   cargo clippy --all-targets -- -D warnings &&
   cargo test)
@@ -80,7 +80,7 @@ cargo test --workspace
 
 ```bash
 node packages/landing/scripts/csv-to-json.mjs
-cp -R packages/landing/src/data/. packages/apps/mobile/tauri/src/data/
+cp -R packages/landing/src/data/. packages/apps/cross/tauri/src/data/
 ```
 
 - Never hand-edit generated `src/data/json/` files. If accessors or types
@@ -95,8 +95,8 @@ The workflows are split by concern:
 2. **`ci-landing.yaml`** — workspace install, landing-filtered typecheck, lint,
    unit tests, production build with `BASE_PATH=/companion.grab.food`,
    Playwright e2e, and GitHub Pages deployment from `master`.
-3. **`ci-mobile.yaml`** — mobile typecheck/lint/unit/e2e checks, plus Android
-   debug APK and unsigned iOS xcarchive artifacts.
+3. **`ci-cross-tauri.yaml`** — mobile typecheck/lint/unit/e2e checks, plus
+   Android debug APK and unsigned iOS xcarchive artifacts.
 4. **`ci-release.yaml`** — manual workflow that collects successful CLI and
    mobile artifacts for the checkout SHA and republishes the rolling `latest`
    GitHub Release.
@@ -122,7 +122,7 @@ Operational notes:
 - `trailingSlash: true` means exported routes resolve as `/foods/wheel/`, not
   `/foods/wheel`.
 - The Tauri crate is a standalone Cargo workspace under
-  `packages/apps/mobile/tauri/src-tauri`; root `cargo * --workspace` commands do
+  `packages/apps/cross/tauri/src-tauri`; root `cargo * --workspace` commands do
   not include it.
 - Do not commit generated `src-tauri/gen/` files, signing secrets, or mobile
   signing artifacts.

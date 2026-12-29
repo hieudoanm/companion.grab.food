@@ -37,4 +37,4 @@ cargo run -p grab-food-mcp -- --http 127.0.0.1:8080
   bundled data, no stubs.
 - The landing JSON filenames under `packages/landing/src/data/json/` are the
   contract — coordinate changes with `packages/landing` and the vendored copy in
-  `packages/apps/mobile/tauri/src/data/`.
+  `packages/apps/cross/tauri/src/data/`.

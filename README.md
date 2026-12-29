@@ -53,7 +53,7 @@ drinks (`meal-drinks.csv`), and 60 snacks and desserts (`meal-snacks.csv`).
 ├── docs/                       # product specification (00–12)
 ├── packages/
 │   ├── landing/                # marketing site: / and /downloads
-│   └── apps/mobile/tauri/      # mobile app: Next.js static export + Tauri 2 shell
+│   └── apps/cross/tauri/      # mobile app: Next.js static export + Tauri 2 shell
 │       ├── src/app/            # app hub + foods/drinks/snacks/schedule routes
 │       ├── src/components/     # atoms / molecules / organisms / templates
 │       ├── src/data/           # CSV sources + generated JSON consumed by the app
@@ -93,8 +93,8 @@ Run a single package's script with pnpm's filter:
 pnpm --filter @companion.grab.food/landing test
 pnpm --filter @companion.grab.food/landing test:e2e     # builds, then runs Playwright on out/
 pnpm --filter @companion.grab.food/landing start        # serves landing out/ on :3000
-pnpm --filter @companion.grab.food/mobile test:e2e      # builds, then runs mobile Playwright on out/
-pnpm --filter @companion.grab.food/mobile tauri:dev     # runs the Tauri shell
+pnpm --filter @companion.grab.food/tauri test:e2e      # builds, then runs mobile Playwright on out/
+pnpm --filter @companion.grab.food/tauri tauri:dev     # runs the Tauri shell
 ```
 
 ## Data model
@@ -102,11 +102,11 @@ pnpm --filter @companion.grab.food/mobile tauri:dev     # runs the Tauri shell
 The canonical data is CSV in `packages/landing/src/data/csv/`; JSON in
 `packages/landing/src/data/json/` is generated from it. The self-contained
 mobile app carries a byte-identical vendored copy under
-`packages/apps/mobile/tauri/src/data/` so the native bundle is self-contained:
+`packages/apps/cross/tauri/src/data/` so the native bundle is self-contained:
 
 ```bash
 node packages/landing/scripts/csv-to-json.mjs
-cp -R packages/landing/src/data/. packages/apps/mobile/tauri/src/data/
+cp -R packages/landing/src/data/. packages/apps/cross/tauri/src/data/
 ```
 
 | File                          | Records | Shape                                                 |
@@ -136,8 +136,8 @@ The split workflows run on pushes and pull requests to `master`:
 2. **`ci-landing.yaml`** — typecheck, lint, unit/e2e tests, then build with
    `BASE_PATH=/companion.grab.food` and deploy `packages/landing/out` to GitHub
    Pages from `master`.
-3. **`ci-mobile.yaml`** — mobile web quality/e2e checks plus Android debug APK
-   and unsigned iOS xcarchive artifacts.
+3. **`ci-cross-tauri.yaml`** — mobile web quality/e2e checks plus Android debug
+   APK and unsigned iOS xcarchive artifacts.
 4. **`ci-release.yaml`** — manually collects the CLI and mobile artifacts and
    publishes the rolling `latest` GitHub Release.
 

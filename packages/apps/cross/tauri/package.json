@@ -1,5 +1,5 @@
 {
-  "name": "@companion.grab.food/mobile",
+  "name": "@companion.grab.food/tauri",
   "version": "0.0.1",
   "private": true,
   "description": "Grab Food Companion mobile app \u2014 food, drink and snack randomizers packaged with Tauri.",

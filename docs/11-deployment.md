@@ -4,15 +4,15 @@ Deployment and release strategy for Grab Food Companion.
 
 ## Outputs
 
-| Output         | Built by          | Published artifact                                              |
-| -------------- | ----------------- | --------------------------------------------------------------- |
-| Marketing site | `ci-landing.yaml` | GitHub Pages deployment of `packages/landing/out/`              |
-| Android app    | `ci-mobile.yaml`  | `grab-food-companion-android.apk` (debug APK)                   |
-| iOS app        | `ci-mobile.yaml`  | `grab-food-companion-ios.xcarchive.zip` (unsigned archive)      |
-| CLI binaries   | `ci-cli.yaml`     | `cli-grab-food-<target>` binaries for Linux, macOS, and Windows |
+| Output         | Built by              | Published artifact                                              |
+| -------------- | --------------------- | --------------------------------------------------------------- |
+| Marketing site | `ci-landing.yaml`     | GitHub Pages deployment of `packages/landing/out/`              |
+| Android app    | `ci-cross-tauri.yaml` | `grab-food-companion-android.apk` (debug APK)                   |
+| iOS app        | `ci-cross-tauri.yaml` | `grab-food-companion-ios.xcarchive.zip` (unsigned archive)      |
+| CLI binaries   | `ci-cli.yaml`         | `cli-grab-food-<target>` binaries for Linux, macOS, and Windows |
 
 Desktop Tauri bundles are supported locally with
-`pnpm --filter @companion.grab.food/mobile tauri:build`, but they are not
+`pnpm --filter @companion.grab.food/tauri tauri:build`, but they are not
 currently built or published by CI.
 
 ## Environments
@@ -23,7 +23,7 @@ currently built or published by CI.
   deployed by GitHub Pages. The production landing build must set
   `BASE_PATH=/companion.grab.food`.
 - **Native mobile:** the Tauri shell loads the base-path-free static export in
-  `packages/apps/mobile/tauri/out/`.
+  `packages/apps/cross/tauri/out/`.
 
 ## CI workflows
 
@@ -51,7 +51,7 @@ Runs for landing/shared workspace changes:
 The repository's Pages source must be set to **GitHub Actions** once in Settings
 → Pages; the workflow cannot configure that setting.
 
-### `ci-mobile.yaml`
+### `ci-cross-tauri.yaml`
 
 Runs on pushes and pull requests to `master`:
 

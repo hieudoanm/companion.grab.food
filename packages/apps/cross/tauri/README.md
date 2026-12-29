@@ -1,4 +1,4 @@
-# packages/apps/mobile/tauri — Grab Food Companion mobile app
+# packages/apps/cross/tauri — Grab Food Companion mobile app
 
 The Grab Food Companion food/drink/snack randomizer packaged as a mobile app
 with **Tauri 2**. The UI is a Next.js 16 static export (`output: 'export'`)
@@ -9,8 +9,8 @@ TypeScript.
 ## Structure
 
 ```text
-packages/apps/mobile/
-└── tauri/                  # @companion.grab.food/mobile — the app
+packages/apps/cross/
+└── tauri/                  # @companion.grab.food/tauri — the app
     ├── src/app/            # App Router routes (static export → out/)
     │   ├── page.tsx        # home: app hub
     │   └── (app)/          # foods|drinks|snacks × {dishes,randomizer,wheel}
@@ -30,7 +30,7 @@ set meal schedules with `/schedule/[slug]` detail pages.
 
 ## Commands
 
-Run from `packages/apps/mobile/tauri` (pnpm 12 + Node 26):
+Run from `packages/apps/cross/tauri` (pnpm 12 + Node 26):
 
 ```bash
 pnpm install
@@ -52,7 +52,8 @@ forces portrait orientation in the generated `AndroidManifest.xml` and Xcode
 
 ## CI
 
-`.github/workflows/ci-mobile.yaml` runs on pushes and pull requests to `master`:
+`.github/workflows/ci-cross-tauri.yaml` runs on pushes and pull requests to
+`master`:
 
 - **Mobile - Web Quality** (ubuntu): install → typecheck → lint → vitest →
   Playwright e2e (chromium); uploads `playwright-report/` on failure.
@@ -69,7 +70,7 @@ forces portrait orientation in the generated `AndroidManifest.xml` and Xcode
   in `tauri.conf.json` must stay in sync with the package scripts.
 - `packages/landing/src/data/csv/` is the canonical food data source because the
   CLI consumes it too; after regenerating canonical JSON, refresh this package
-  with `cp -R packages/landing/src/data/. packages/apps/mobile/tauri/src/data/`
+  with `cp -R packages/landing/src/data/. packages/apps/cross/tauri/src/data/`
   and never hand-edit generated JSON.
 - `src-tauri/` stays a thin shell — no business logic in Rust; bump
   `tauri`/`tauri-build` versions together (they are `=`-pinned).

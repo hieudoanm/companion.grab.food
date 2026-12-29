@@ -30,12 +30,12 @@ for (const spec of [
 }
 if (!chromium) {
   console.error(
-    'playwright not found — run `pnpm install` in packages/apps/mobile/tauri'
+    'playwright not found — run `pnpm install` in packages/apps/cross/tauri'
   );
   process.exit(1);
 }
 
-const ROOT = fileURLToPath(new URL('..', import.meta.url)); // packages/apps/mobile/tauri/
+const ROOT = fileURLToPath(new URL('..', import.meta.url)); // packages/apps/cross/tauri/
 const OUT_DIR = join(ROOT, 'out');
 const SHOTS_DIR = join(ROOT, 'screenshots');
 const LIGHT_THEME = 'grab-food-light';

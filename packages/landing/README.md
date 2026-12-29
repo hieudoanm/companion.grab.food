@@ -4,7 +4,7 @@ Marketing and downloads site for Grab Food Companion, built with Next.js,
 Tailwind CSS, and DaisyUI and exported statically to GitHub Pages.
 
 The interactive food, drink, snack, and schedule app lives in
-`packages/apps/mobile/tauri`. This package intentionally serves only:
+`packages/apps/cross/tauri`. This package intentionally serves only:
 
 - `/` — marketing overview and download call-to-action
 - `/downloads/` — Android/iOS app artifacts and CLI binaries
@@ -17,7 +17,7 @@ the source of truth. After editing CSV:
 
 ```bash
 node packages/landing/scripts/csv-to-json.mjs
-cp -R packages/landing/src/data/. packages/apps/mobile/tauri/src/data/
+cp -R packages/landing/src/data/. packages/apps/cross/tauri/src/data/
 ```
 
 Run both commands from the repository root. Never hand-edit generated JSON.

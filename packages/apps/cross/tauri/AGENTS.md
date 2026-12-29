@@ -1,4 +1,4 @@
-# AGENTS.md — packages/apps/mobile/tauri
+# AGENTS.md — packages/apps/cross/tauri
 
 Grab Food Companion mobile app: Next.js 16 App Router static export wrapped by a
 Tauri 2 shell for Android/iOS/desktop. The interactive app routes moved here
@@ -45,7 +45,7 @@ pnpm tauri:ios:{init,dev,build}      # requires macOS + Xcode
   after editing the canonical CSV, run
   `node packages/landing/scripts/csv-to-json.mjs` from the repository root and
   copy the full data directory with
-  `cp -R packages/landing/src/data/. packages/apps/mobile/tauri/src/data/`;
-  never hand-edit generated JSON.
+  `cp -R packages/landing/src/data/. packages/apps/cross/tauri/src/data/`; never
+  hand-edit generated JSON.
 - Do not commit generated `src-tauri/gen/` files, signing secrets, or mobile
   signing artifacts.
