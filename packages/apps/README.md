@@ -5,9 +5,9 @@ weekly schedules.
 
 ## Platforms
 
-| Path                            | App                                                                       | Status |
-| ------------------------------- | ------------------------------------------------------------------------- | ------ |
-| [`mobile/tauri`](mobile/tauri/) | Food picker for Android/iOS — Tauri 2 shell wrapping the static web build | active |
+| Path                          | App                                                                       | Status |
+| ----------------------------- | ------------------------------------------------------------------------- | ------ |
+| [`cross/tauri`](cross/tauri/) | Food picker for Android/iOS — Tauri 2 shell wrapping the static web build | active |
 
 Future platforms slot in as sibling directories — `apps/cross/…`,
 `apps/desktop/<toolkit>/` — without touching shared logic.
