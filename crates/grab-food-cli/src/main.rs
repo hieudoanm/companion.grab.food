@@ -1,5 +1,7 @@
 //! Grab Food Companion CLI — query food, drink, snack, and schedule data.
 
+mod figlet;
+
 use clap::{Parser, Subcommand, ValueEnum};
 use grab_food_cli::data::{self, Filters, countries, drinks, foods, schedule, schedules, snacks};
 
@@ -192,6 +194,7 @@ fn run_stats() -> Result<(), String> {
 }
 
 fn main() {
+    eprintln!("{}", figlet::self_banner());
     let cli = Cli::parse();
     let result = match cli.command {
         Commands::Countries => countries().map(|list| {

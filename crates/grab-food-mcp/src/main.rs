@@ -2,6 +2,8 @@
 //! streamable HTTP. Thin wrapper around `grab_food_cli::mcp`; `grab-food mcp` runs the
 //! same server.
 
+mod figlet;
+
 use clap::Parser;
 
 #[derive(Parser)]
@@ -26,6 +28,7 @@ struct Cli {
 }
 
 fn main() {
+    eprintln!("{}", figlet::self_banner());
     let cli = Cli::parse();
     let result = if let Some(addr) = cli.http {
         grab_food_cli::mcp::run_http(
