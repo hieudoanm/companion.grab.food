@@ -19,16 +19,40 @@ export const metadata: Metadata = {
 
 const APP_ITEMS: CourseItem[] = [
   {
+    label: 'Food Randomizer',
+    description: 'Fastest way to decide what to eat today',
+    icon: PiHamburger,
+    href: '/foods/randomizer/',
+  },
+  {
+    label: 'Drink Randomizer',
+    description: 'Pick a drink without scrolling endless menus',
+    icon: PiWine,
+    href: '/drinks/randomizer/',
+  },
+  {
+    label: 'Snack Randomizer',
+    description: 'Choose a snack or dessert in one spin',
+    icon: PiCookie,
+    href: '/snacks/randomizer/',
+  },
+  {
     label: 'Food Wheel',
-    description: 'Spin to pick a cuisine to eat from',
+    description: 'Start broader by spinning a cuisine first',
     icon: PiCircleNotch,
     href: '/foods/wheel/',
   },
   {
-    label: 'Food Randomizer',
-    description: 'Spin the reel to pick what to eat today',
-    icon: PiHamburger,
-    href: '/foods/randomizer/',
+    label: 'Drink Wheel',
+    description: 'Let the wheel choose a drink cuisine',
+    icon: PiCircleNotch,
+    href: '/drinks/wheel/',
+  },
+  {
+    label: 'Snack Wheel',
+    description: 'Pick a snack direction before narrowing down',
+    icon: PiCircleNotch,
+    href: '/snacks/wheel/',
   },
   {
     label: 'Food Dishes',
@@ -37,34 +61,10 @@ const APP_ITEMS: CourseItem[] = [
     href: '/foods/dishes/',
   },
   {
-    label: 'Drink Wheel',
-    description: 'Spin to pick a cuisine to drink from',
-    icon: PiCircleNotch,
-    href: '/drinks/wheel/',
-  },
-  {
-    label: 'Drink Randomizer',
-    description: 'Spin the reel to pick what to drink today',
-    icon: PiWine,
-    href: '/drinks/randomizer/',
-  },
-  {
     label: 'Drink Dishes',
     description: 'Browse and search drinks by cuisine',
     icon: PiListDashes,
     href: '/drinks/dishes/',
-  },
-  {
-    label: 'Snack Wheel',
-    description: 'Spin to pick a cuisine for a snack',
-    icon: PiCircleNotch,
-    href: '/snacks/wheel/',
-  },
-  {
-    label: 'Snack Randomizer',
-    description: 'Spin the reel to pick a snack or dessert',
-    icon: PiCookie,
-    href: '/snacks/randomizer/',
   },
   {
     label: 'Snack Dishes',
@@ -77,8 +77,10 @@ const APP_ITEMS: CourseItem[] = [
 const MobileHomePage: NextPage = () => (
   <HomeTemplate
     title="Grab Food Companion"
-    description="Wheels, randomizers, dish lists and weekly dining schedules."
+    heroHighlight="for GrabFood Vietnam"
+    description="Decide what to eat in seconds, then jump straight into ordering from the localized GrabFood Vietnam storefront."
     items={[...APP_ITEMS, ...listSchedules().map(scheduleToCourseItem)]}
+    showQuickOrder
   />
 );
 

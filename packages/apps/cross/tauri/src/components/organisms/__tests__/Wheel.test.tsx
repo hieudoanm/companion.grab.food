@@ -86,6 +86,10 @@ describe('CuisineWheel', () => {
       `/foods/randomizer?country=${cuisine!.value}`
     );
     expect(link).toHaveTextContent(`Spin a dish from ${cuisine!.label}`);
+    expect(screen.getByTestId('wheel-order-link')).toHaveAttribute(
+      'href',
+      `https://food.grab.com/vn/vi/restaurants?search=${encodeURIComponent(cuisine!.label)}`
+    );
   });
 
   it('links to a custom randomizer base path when provided', async () => {

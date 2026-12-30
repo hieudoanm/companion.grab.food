@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import type { FC, MouseEventHandler } from 'react';
-import { PiGithubLogo } from 'react-icons/pi';
+import { PiArrowRight, PiGithubLogo } from 'react-icons/pi';
+import { ExternalLink } from '@/components/atoms/ExternalLink';
 import ThemeToggle from '@/components/molecules/ThemeToggle';
 
 export interface NavLink {
@@ -22,6 +23,7 @@ interface NavbarProps {
   links: NavLink[];
   groups?: NavGroup[];
   githubUrl: string;
+  orderUrl?: string;
 }
 
 const NAV_LINK =
@@ -82,6 +84,7 @@ const Navbar: FC<NavbarProps> = ({
   links,
   groups = [],
   githubUrl,
+  orderUrl,
 }) => {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const close = () => setOpenMenu(null);
@@ -120,23 +123,34 @@ const Navbar: FC<NavbarProps> = ({
             <NavItemLink key={link.href} link={link} className={NAV_LINK} />
           ))}
           <ThemeToggle className="btn btn-ghost btn-sm btn-square ml-1" />
-          <a
+          {orderUrl && (
+            <ExternalLink
+              href={orderUrl}
+              data-testid="nav-order-grab"
+              className="btn btn-primary btn-sm ml-2 gap-1.5 font-bold">
+              Order now
+              <PiArrowRight className="h-4 w-4" aria-hidden="true" />
+            </ExternalLink>
+          )}
+          <ExternalLink
             href={githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-primary btn-sm ml-2 gap-1.5">
-            <PiGithubLogo className="h-4 w-4" />
+            className="btn btn-ghost btn-sm ml-1 gap-1.5">
+            <PiGithubLogo className="h-4 w-4" aria-hidden="true" />
             GitHub
-          </a>
+          </ExternalLink>
         </nav>
-        <ThemeToggle className="btn btn-ghost btn-sm btn-square ml-auto md:hidden" />
-        <a
-          href={githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-ghost btn-sm gap-1.5 md:hidden">
-          <PiGithubLogo className="h-4 w-4" />
-        </a>
+        <div className="ml-auto flex items-center gap-1 md:hidden">
+          <ThemeToggle className="btn btn-ghost btn-sm btn-square" />
+          {orderUrl && (
+            <ExternalLink
+              href={orderUrl}
+              data-testid="nav-order-grab-mobile"
+              className="btn btn-primary btn-sm gap-1.5 px-4 font-bold">
+              Order
+              <PiArrowRight className="h-4 w-4" aria-hidden="true" />
+            </ExternalLink>
+          )}
+        </div>
       </div>
     </header>
   );

@@ -4,6 +4,7 @@ import type { FC } from 'react';
 import { useMemo, useState } from 'react';
 import { PiMagnifyingGlass } from 'react-icons/pi';
 import { countries, drinks, foods, snacks, type Food } from '@/data';
+import { ExternalLink } from '@/components/atoms/ExternalLink';
 import { grabFoodSearchUrl } from '@/lib/grab';
 
 export type ListKind = 'foods' | 'drinks' | 'snacks';
@@ -126,13 +127,13 @@ export const CuisineList: FC<CuisineListProps> = ({
                 <th scope="col" className="px-4 py-3">
                   Cuisine
                 </th>
-                <th scope="col" className="px-4 py-3">
+                <th scope="col" className="hidden px-4 py-3 md:table-cell">
                   Category
                 </th>
-                <th scope="col" className="px-4 py-3">
+                <th scope="col" className="hidden px-4 py-3 md:table-cell">
                   Course
                 </th>
-                <th scope="col" className="px-4 py-3">
+                <th scope="col" className="hidden px-4 py-3 lg:table-cell">
                   Slug
                 </th>
               </tr>
@@ -153,25 +154,34 @@ export const CuisineList: FC<CuisineListProps> = ({
                     data-testid="cuisine-row"
                     className="border-base-content/5 border-b last:border-b-0">
                     <td className="px-4 py-2.5 font-medium whitespace-nowrap">
-                      <a
+                      <ExternalLink
                         href={grabFoodSearchUrl(food.label)}
                         aria-label={`Search ${food.label} on GrabFood`}
                         data-testid="grab-food-link"
-                        className="hover:text-primary transition-colors">
+                        className="hover:text-primary inline-flex items-center font-semibold transition-colors">
                         <span className="mr-2">{food.emoji}</span>
                         {food.label}
-                      </a>
+                        <span
+                          aria-hidden="true"
+                          className="text-primary ml-1.5 text-[10px]">
+                          ↗
+                        </span>
+                      </ExternalLink>
                     </td>
                     <td className="text-base-content/60 px-4 py-2.5 whitespace-nowrap">
-                      {cuisineEmoji(food.country)} {cuisineLabel(food.country)}
+                      <span>{cuisineEmoji(food.country)}</span>
+                      <span className="sr-only sm:not-sr-only sm:inline">
+                        {' '}
+                        {cuisineLabel(food.country)}
+                      </span>
                     </td>
-                    <td className="text-base-content/60 px-4 py-2.5 capitalize">
+                    <td className="text-base-content/60 hidden px-4 py-2.5 capitalize md:table-cell">
                       {food.category}
                     </td>
-                    <td className="text-base-content/60 px-4 py-2.5 capitalize">
+                    <td className="text-base-content/60 hidden px-4 py-2.5 capitalize md:table-cell">
                       {food.subcategory}
                     </td>
-                    <td className="text-base-content/40 px-4 py-2.5 font-mono text-xs whitespace-nowrap">
+                    <td className="text-base-content/40 hidden px-4 py-2.5 font-mono text-xs whitespace-nowrap lg:table-cell">
                       {food.value}
                     </td>
                   </tr>

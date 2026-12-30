@@ -2,10 +2,13 @@
 
 import type { FC } from 'react';
 import { useCallback, useEffect, useState } from 'react';
+import { PiArrowRight } from 'react-icons/pi';
 import { countries, foods, FOOD_OPTIONS, type Food } from '@/data';
+import { ExternalLink } from '@/components/atoms/ExternalLink';
 import { CuisineSelect } from '@/components/molecules/CuisineSelect';
 import { Reel } from '@/components/molecules/Reel';
 import { useFoodPicker } from '@/hooks/useFoodPicker';
+import { grabFoodSearchUrl } from '@/lib/grab';
 
 const isTypingTarget = (target: EventTarget | null): boolean => {
   if (!(target instanceof HTMLElement)) return false;
@@ -100,6 +103,16 @@ export const FoodRandomizer: FC<FoodRandomizerProps> = ({
         className="btn btn-primary btn-lg rounded-full px-10 text-base font-bold tracking-wide">
         {spinning ? 'Rolling…' : '🍽️ Spin'}
       </button>
+
+      {landed && (
+        <ExternalLink
+          href={grabFoodSearchUrl(suggestion)}
+          data-testid="order-result-grab"
+          className="btn btn-accent rounded-full px-6 font-bold">
+          Order this on GrabFood
+          <PiArrowRight className="h-4 w-4" aria-hidden="true" />
+        </ExternalLink>
+      )}
 
       <p data-testid="stats-line" className="text-base-content/50 m-0 text-xs">
         Press Space or Enter to spin · {options.length} {unitLabel} ·{' '}

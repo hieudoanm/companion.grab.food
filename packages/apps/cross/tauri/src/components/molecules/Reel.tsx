@@ -2,6 +2,8 @@
 
 import type { FC } from 'react';
 import { useEffect, useRef, useState } from 'react';
+import { ExternalLink } from '@/components/atoms/ExternalLink';
+import { grabFoodSearchUrl } from '@/lib/grab';
 
 // Adjust displayed during render (React's "derive state from props" pattern)
 // so the reel always starts a spin on the current topic without a
@@ -79,14 +81,12 @@ export const Reel: FC<ReelProps> = ({
         {spinning ? (
           displayed
         ) : current ? (
-          <a
-            href={`https://www.google.com/search?q=${encodeURIComponent(current + ' food')}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            title={`Search Google for "${current}"`}
-            className="underline-offset-8 hover:underline">
+          <ExternalLink
+            href={grabFoodSearchUrl(current)}
+            title={`Search GrabFood for "${current}"`}
+            className="decoration-primary/40 underline-offset-8 hover:underline">
             {current}
-          </a>
+          </ExternalLink>
         ) : (
           '🍽️'
         )}

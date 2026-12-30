@@ -110,7 +110,7 @@ describe('CuisineList', () => {
     const link = within(row).getByTestId('grab-food-link');
     expect(link).toHaveAttribute(
       'href',
-      'https://food.grab.com/restaurants?search=Sushi'
+      'https://food.grab.com/vn/vi/restaurants?search=Sushi'
     );
     expect(link).toHaveAccessibleName('Search Sushi on GrabFood');
   });

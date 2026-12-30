@@ -60,5 +60,11 @@ describe('FoodSchedule', () => {
     expect(screen.getByText(/Thai/)).toBeInTheDocument();
     expect(screen.getByText(/Chinese/)).toBeInTheDocument();
     expect(screen.getByText(/Siam Palace/)).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'Search Thai on GrabFood' })
+    ).toHaveAttribute(
+      'href',
+      'https://food.grab.com/vn/vi/restaurants?search=Thai'
+    );
   });
 });

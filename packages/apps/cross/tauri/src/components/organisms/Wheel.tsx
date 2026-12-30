@@ -4,20 +4,22 @@ import type { FC } from 'react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { countries, type Cuisine } from '@/data';
+import { ExternalLink } from '@/components/atoms/ExternalLink';
+import { grabFoodSearchUrl } from '@/lib/grab';
 
 export const SLICE_ANGLE = 360 / countries.length;
 export const FULL_TURNS = 5;
 export const SETTLE_MS = 4000;
 
-const COLORS = [
-  '#f5f5f5',
-  '#d4d4d4',
-  '#a3a3a3',
-  '#737373',
-  '#525252',
-  '#404040',
-  '#262626',
-  '#171717',
+const SEGMENTS = [
+  { color: '#007a3d', text: '#ffffff' },
+  { color: '#00a84e', text: '#ffffff' },
+  { color: '#28bd6d', text: '#062012' },
+  { color: '#59d08e', text: '#062012' },
+  { color: '#8ce0ae', text: '#062012' },
+  { color: '#baedcf', text: '#062012' },
+  { color: '#e5f8ec', text: '#062012' },
+  { color: '#00b14f', text: '#ffffff' },
 ];
 
 const WHEEL_SIZE = 320;
@@ -43,7 +45,7 @@ const buildConicGradient = (): string => {
   let acc = 0;
   const stops: string[] = [];
   countries.forEach((_, index) => {
-    const color = COLORS[index % COLORS.length];
+    const { color } = SEGMENTS[index % SEGMENTS.length];
     stops.push(`${color} ${acc}deg ${acc + SLICE_ANGLE}deg`);
     acc += SLICE_ANGLE;
   });
@@ -131,6 +133,7 @@ export const CuisineWheel: FC<CuisineWheelProps> = ({
                 data-testid={`wheel-sector-${cuisine.value}`}
                 className="absolute top-1/2 left-1/2 flex flex-col items-center gap-0.5 leading-none"
                 style={{
+                  color: SEGMENTS[index % SEGMENTS.length].text,
                   transform: `translate(-50%, -50%) rotate(${sliceCenter}deg) translateY(${-LABEL_RADIUS}px)`,
                 }}>
                 <span className="text-xl">{cuisine.emoji}</span>
@@ -162,12 +165,20 @@ export const CuisineWheel: FC<CuisineWheelProps> = ({
       </p>
 
       {result && (
-        <Link
-          href={`${randomizerBasePath}?country=${result.value}`}
-          data-testid="wheel-result-link"
-          className="btn btn-accent btn-sm rounded-full px-6">
-          Spin a dish from {result.label} →
-        </Link>
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <Link
+            href={`${randomizerBasePath}?country=${result.value}`}
+            data-testid="wheel-result-link"
+            className="btn btn-outline btn-sm rounded-full px-6">
+            Spin a dish from {result.label} →
+          </Link>
+          <ExternalLink
+            href={grabFoodSearchUrl(result.label)}
+            data-testid="wheel-order-link"
+            className="btn btn-primary btn-sm rounded-full px-6 font-bold">
+            Order {result.label} on GrabFood ↗
+          </ExternalLink>
+        </div>
       )}
     </div>
   );

@@ -38,9 +38,24 @@ describe('HomeTemplate', () => {
     );
   });
 
-  it('centers the main content', () => {
-    render(<HomeTemplate {...base} />);
-    expect(screen.getByRole('main').className).toContain('justify-center');
+  it('renders the quick-order hero when enabled', () => {
+    render(
+      <HomeTemplate
+        {...base}
+        heroHighlight="for GrabFood Vietnam"
+        showQuickOrder
+      />
+    );
+    expect(screen.getByTestId('grab-order-panel')).toBeInTheDocument();
+    expect(screen.getByTestId('hero-randomizer')).toHaveAttribute(
+      'href',
+      '/foods/randomizer'
+    );
+    expect(screen.getByTestId('hero-grab-link')).toHaveAttribute(
+      'href',
+      'https://food.grab.com/vn/vi/'
+    );
+    expect(screen.getByText('for GrabFood Vietnam')).toBeInTheDocument();
   });
 
   it('renders children when provided', () => {

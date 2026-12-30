@@ -36,6 +36,11 @@ describe('FoodRandomizer', () => {
     );
     expect(screen.getByTestId('spin-button')).toBeEnabled();
     expect(screen.getByTestId('spin-count')).toHaveTextContent('1');
+    const suggestion = screen.getByTestId('reel-display').textContent ?? '';
+    expect(screen.getByTestId('order-result-grab')).toHaveAttribute(
+      'href',
+      `https://food.grab.com/vn/vi/restaurants?search=${encodeURIComponent(suggestion)}`
+    );
   });
 
   it('spins with the Space key', async () => {

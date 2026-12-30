@@ -10,7 +10,7 @@ describe('Reel', () => {
     expect(screen.queryByText('Rolling…')).not.toBeInTheDocument();
   });
 
-  it('links the landed dish to a Google search and labels the cuisine', () => {
+  it('links the landed dish to GrabFood and labels the cuisine', () => {
     render(
       <Reel
         topics={['Pizza']}
@@ -24,7 +24,7 @@ describe('Reel', () => {
     const link = screen.getByRole('link', { name: 'Pizza' });
     expect(link).toHaveAttribute(
       'href',
-      'https://www.google.com/search?q=Pizza%20food'
+      'https://food.grab.com/vn/vi/restaurants?search=Pizza'
     );
     expect(
       screen.getByText('Your Meal · 🇮🇹 Italy · All Foods')

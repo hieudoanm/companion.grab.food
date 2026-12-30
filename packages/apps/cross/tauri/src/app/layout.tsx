@@ -5,6 +5,7 @@ import { FC, ReactNode } from 'react';
 import { ServiceWorker } from '@/components/atoms/ServiceWorker';
 import Navbar from '@/components/molecules/Navbar';
 import { OfflineBadge } from '@/components/atoms/OfflineBadge';
+import { GRAB_FOOD_HOME_URL } from '@/lib/grab';
 
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('grab-food-theme');if(!t){t='grab-food-light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
 
@@ -79,6 +80,7 @@ const RootLayout: FC<{ children: ReactNode }> = ({ children }) => (
         links={[]}
         groups={NAV_GROUPS}
         githubUrl={GITHUB_URL}
+        orderUrl={GRAB_FOOD_HOME_URL}
       />
       {children}
       <ServiceWorker />

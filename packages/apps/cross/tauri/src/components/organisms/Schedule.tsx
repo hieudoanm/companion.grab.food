@@ -3,6 +3,8 @@
 import type { FC } from 'react';
 import { useSyncExternalStore } from 'react';
 import type { ScheduleEntry } from '@/data';
+import { ExternalLink } from '@/components/atoms/ExternalLink';
+import { grabFoodSearchUrl } from '@/lib/grab';
 
 const todayLabel = (): string =>
   new Date().toLocaleDateString('en-US', { weekday: 'long' });
@@ -82,8 +84,18 @@ export const FoodSchedule: FC<FoodScheduleProps> = ({
                     </td>
                   )}
                   <td className="px-4 py-3 font-medium">
-                    <span className="mr-2">{entry.emoji}</span>
-                    {entry.meal}
+                    <ExternalLink
+                      href={grabFoodSearchUrl(entry.meal)}
+                      aria-label={`Search ${entry.meal} on GrabFood`}
+                      className="hover:text-primary inline-flex items-center transition-colors">
+                      <span className="mr-2">{entry.emoji}</span>
+                      {entry.meal}
+                      <span
+                        aria-hidden="true"
+                        className="text-primary ml-1.5 text-[10px]">
+                        ↗
+                      </span>
+                    </ExternalLink>
                   </td>
                   <td className="text-base-content/70 px-4 py-3">
                     {entry.restaurant}

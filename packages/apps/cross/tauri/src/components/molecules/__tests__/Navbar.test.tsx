@@ -20,6 +20,7 @@ const PROPS = {
     },
   ],
   githubUrl: 'https://github.com/hieudoanm/companion.grab.food',
+  orderUrl: 'https://food.grab.com/vn/vi/',
 };
 
 describe('Navbar', () => {
@@ -29,6 +30,18 @@ describe('Navbar', () => {
     expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
       'href',
       'https://github.com/hieudoanm/companion.grab.food'
+    );
+  });
+
+  it('renders a prominent GrabFood ordering action', () => {
+    render(<Navbar {...PROPS} />);
+    expect(screen.getByTestId('nav-order-grab')).toHaveAttribute(
+      'href',
+      'https://food.grab.com/vn/vi/'
+    );
+    expect(screen.getByTestId('nav-order-grab-mobile')).toHaveAttribute(
+      'href',
+      'https://food.grab.com/vn/vi/'
     );
   });
 
