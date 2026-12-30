@@ -11,4 +11,7 @@ test('dishes page lists and filters dishes', async ({ page }) => {
     'of 360 dishes'
   );
   await expect(page.getByTestId('cuisine-row').first()).toContainText(/ramen/i);
+  expect(
+    await page.getByTestId('grab-food-link').first().getAttribute('href')
+  ).toMatch(/^https:\/\/food\.grab\.com\/vn\/vi\/restaurants\?search=/);
 });

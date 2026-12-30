@@ -12,4 +12,8 @@ test('wheel page spins and reveals a cuisine', async ({ page }) => {
     { timeout: 10000 }
   );
   await expect(page.getByTestId('wheel-result-link')).toBeVisible();
+  await expect(page.getByTestId('wheel-order-link')).toBeVisible();
+  expect(
+    await page.getByTestId('wheel-order-link').getAttribute('href')
+  ).toMatch(/^https:\/\/food\.grab\.com\/vn\/vi\/restaurants\?search=/);
 });

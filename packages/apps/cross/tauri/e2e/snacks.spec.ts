@@ -11,4 +11,7 @@ test('snacks dishes page lists and filters snacks', async ({ page }) => {
   await expect(page.getByTestId('cuisine-row').first()).toContainText(
     /apple pie/i
   );
+  expect(
+    await page.getByTestId('grab-food-link').first().getAttribute('href')
+  ).toMatch(/^https:\/\/food\.grab\.com\/vn\/vi\/restaurants\?search=/);
 });

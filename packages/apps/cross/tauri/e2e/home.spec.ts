@@ -24,6 +24,23 @@ test('home lists the app tools', async ({ page }) => {
   await expect(page.getByTestId('tool-card-schedulevietnam')).toBeVisible();
 });
 
+test('home exposes direct GrabFood Vietnam ordering', async ({ page }) => {
+  await page.goto('/');
+
+  await expect(page.getByTestId('grab-home-cta')).toHaveAttribute(
+    'href',
+    'https://food.grab.com/vn/vi/'
+  );
+  await expect(page.getByTestId('nav-order-grab')).toHaveAttribute(
+    'href',
+    'https://food.grab.com/vn/vi/'
+  );
+  await expect(page.getByRole('link', { name: 'Phở' })).toHaveAttribute(
+    'href',
+    'https://food.grab.com/vn/vi/restaurants?search=Pho'
+  );
+});
+
 test('navigating to food randomizer works', async ({ page }) => {
   await page.goto('/');
 

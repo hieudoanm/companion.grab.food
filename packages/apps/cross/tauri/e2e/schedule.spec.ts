@@ -12,4 +12,10 @@ test('schedule page lists schedules and opens one', async ({ page }) => {
   await expect(page).toHaveURL(/\/schedule\/vietnam\//);
   await expect(page.getByRole('heading', { name: 'Vietnam' })).toBeVisible();
   await expect(page.getByTestId('schedule-table')).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: 'Search Banh Mi on GrabFood' }).first()
+  ).toHaveAttribute(
+    'href',
+    'https://food.grab.com/vn/vi/restaurants?search=Banh%20Mi'
+  );
 });

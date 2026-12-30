@@ -43,8 +43,36 @@ const BASE_PATH = '';
 
 const PAGES = [
   { path: '/', name: 'home' },
+  {
+    path: '/foods/randomizer',
+    name: 'foods-randomizer-result',
+    prepare: async (page) => {
+      await page.getByTestId('spin-button').click();
+      await page
+        .getByTestId('order-result-grab')
+        .waitFor({ state: 'visible', timeout: 5000 });
+    },
+  },
+  {
+    path: '/foods/wheel',
+    name: 'foods-wheel-result',
+    prepare: async (page) => {
+      await page.getByTestId('wheel-spin').click();
+      await page
+        .getByTestId('wheel-order-link')
+        .waitFor({ state: 'visible', timeout: 10000 });
+    },
+  },
+  {
+    path: '/foods/dishes',
+    name: 'foods-dishes',
+    prepare: async (page) => {
+      await page.getByTestId('cuisine-search').fill('pho');
+      await page.waitForTimeout(300);
+    },
+  },
   { path: '/schedule', name: 'schedule' },
-  { path: '/foods/wheel', name: 'foods-wheel' },
+  { path: '/schedule/vietnam', name: 'schedule-vietnam' },
 ];
 
 const VIEWPORT = { width: 1600, height: 900 }; // 16:9
@@ -111,7 +139,7 @@ try {
     deviceScaleFactor: 2,
   });
 
-  for (const [i, { path, name }] of PAGES.entries()) {
+  for (const [i, { path, name, prepare }] of PAGES.entries()) {
     const url = `${base}${path}`;
     const resp = await page.goto(url, { waitUntil: 'networkidle' });
     if (!resp || !resp.ok()) throw new Error(`${url} → HTTP ${resp?.status()}`);
@@ -119,6 +147,7 @@ try {
       (t) => document.documentElement.setAttribute('data-theme', t),
       LIGHT_THEME
     );
+    if (prepare) await prepare(page);
     await page.waitForTimeout(400); // fonts/animations settle
     const file = `${String(i).padStart(2, '0')}-${name}.png`;
     await page.screenshot({ path: join(SHOTS_DIR, file) });
