@@ -45,28 +45,6 @@ States), Chinese, Egyptian, Indian, Italian, Japanese, Korean, Mexican, Thai,
 Turkish, British, and Vietnamese — split into 360 dishes (`meal-foods.csv`), 60
 drinks (`meal-drinks.csv`), and 60 snacks and desserts (`meal-snacks.csv`).
 
-## Monorepo layout
-
-```text
-.
-├── .github/workflows/          # CLI, landing, mobile, and release pipelines
-├── docs/                       # product specification (00–12)
-├── packages/
-│   ├── landing/                # marketing site: / and /downloads
-│   └── apps/cross/tauri/      # mobile app: Next.js static export + Tauri 2 shell
-│       ├── src/app/            # app hub + foods/drinks/snacks/schedule routes
-│       ├── src/components/     # atoms / molecules / organisms / templates
-│       ├── src/data/           # CSV sources + generated JSON consumed by the app
-│       ├── src/hooks/          # useFoodPicker and friends
-│       ├── src-tauri/          # Tauri host for Android/iOS/desktop
-│       └── e2e/                # Playwright specs
-├── crates/
-│   ├── grab-food-cli/                # `grab-food` binary — query data, `grab-food tui`
-│   └── grab-food-mcp/                # `grab-food-mcp` binary — MCP server (stdio + HTTP)
-├── AGENTS.md                   # technical reference for contributors/agents
-└── turbo.json                  # task graph and cache outputs
-```
-
 ## Get Started
 
 Requirements: Node **26.15.1** (see `.nvmrc`) and pnpm **12.30.1**.
@@ -169,11 +147,7 @@ cargo run -p grab-food-cli -- mcp --http 127.0.0.1:8080
 
 ## Contributing
 
-Food data is CSV-sourced: edit `packages/landing/src/data/csv/*.csv` and run
-`node packages/landing/scripts/csv-to-json.mjs` — never hand-edit the generated
-JSON. Keep the vendored mobile copy byte-identical when data changes.
-`pnpm typecheck`, `pnpm lint`, and `pnpm test` must pass before a change is
-done. See [`AGENTS.md`](AGENTS.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
